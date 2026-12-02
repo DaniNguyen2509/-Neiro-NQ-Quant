@@ -1,0 +1,172 @@
+"""Verification suite for Neiro-NQ-Quant v4.0 synchronization with Neiro-Gold-Quant."""
+from __future__ import annotations
+
+import datetime
+import json
+import re
+import shutil
+import subprocess
+import pandas as pd
+import pytest
+
+from src.collector.nasdaq_collector import generate_benchmark_nq_chain
+from src.collector.validator import clean_and_sanitize_options_dataset, validate_options_frame
+from src.hud.html_dashboard import build_plotly_terminal, generate_html_terminal
+from src.quant_engine.dealer import (
+    compute_exact_gamma_flip,
+    compute_rolling_kyle_lambda_ols,
+    compute_vpin_bvc,
+    find_gamma_weighted_walls,
+    reconstruct_institutional_orderflow,
+)
+from src.quant_engine.engine import process_options_chain_black76
+from src.quant_engine.institutional import SkewRegime, extract_rr_bf, size_nq_contracts
+from src.quant_engine.models import OptionsSnapshot, OptionsStrike
+from src.quant_engine.strategy import compute_tactical_intraday_matrix, precompute_squeeze_ladder
+from src.quant_engine.synthetic import get_cme_nq_expiry_date, resolve_front_month_cme_option
+
+
+def test_cme_nq_quarterly_rollover_and_expiry():
+    """Verify CME NQ quarterly cycles (H, M, U, Z) resolve to 3rd Friday."""
+    dec_exp = get_cme_nq_expiry_date(2026, 12)
+    assert dec_exp == datetime.date(2026, 12, 18)
+    assert dec_exp.weekday() == 4
+
+    res = resolve_front_month_cme_option(now=datetime.datetime(2026, 12, 2, 8, 0, tzinfo=datetime.timezone.utc))
+    assert res["option_symbol"] == "NQZ26"
+    assert res["contract_month"] == 12
+
+    res_next = resolve_front_month_cme_option(now=datetime.datetime(2026, 12, 19, 8, 0, tzinfo=datetime.timezone.utc))
+    assert res_next["option_symbol"] == "NQH27"
+    assert res_next["contract_month"] == 3
+
+
+def test_validator_rejects_zero_oi_and_fixes_crossed_spreads():
+    """Verify pre-market OI=0 chain is rejected by validator."""
+    df_zero = generate_benchmark_nq_chain(spot=25000.0)
+    df_zero["callOpenInterest"] = 0
+    df_zero["putOpenInterest"] = 0
+    res = validate_options_frame(df_zero, reference_price=25000.0)
+    assert not res.ok
+    assert any("zero" in e.lower() for e in res.errors)
+
+    df_bad = generate_benchmark_nq_chain(spot=25000.0)
+    df_bad.loc[0, "callBid"] = 500.0
+    df_bad.loc[0, "callAsk"] = 490.0
+    df_clean = clean_and_sanitize_options_dataset(df_bad)
+    assert df_clean.loc[0, "callAsk"] >= df_clean.loc[0, "callBid"]
+
+
+def test_otm_wall_lock_and_pure_python_brent_flip():
+    """Verify Call Wall >= spot, Put Wall <= spot, and pure-Python Brent Zero Gamma Flip near spot."""
+    df_raw = generate_benchmark_nq_chain(spot=25000.0)
+    # Inject a huge ITM call OI below spot to ensure OTM Wall Lock ignores it
+    df_raw.loc[df_raw["strike"] == 24000.0, "callOpenInterest"] = 999999
+    df_clean, meta = process_options_chain_black76(df_raw, underlying_price=25000.0)
+
+    assert meta["call_wall"] >= 25000.0
+    assert meta["put_wall"] <= 25000.0
+    assert abs(meta["zero_gamma_flip"] - 25000.0) < 1500.0
+
+    cw, pw = find_gamma_weighted_walls(df_clean, spot_price=25000.0)
+    assert cw and cw[0].strike >= 25000.0
+    assert pw and pw[0].strike <= 25000.0
+
+
+def test_nasdaq_institutional_skew_sizing_and_orderflow():
+    """Verify Put Skew classification, MNQ/NQ sizing, VPIN, Kyle OLS, and Strategy Matrix."""
+    df_raw = generate_benchmark_nq_chain(spot=25000.0)
+    df_raw["callIV"] = 0.19
+    df_raw["putIV"] = 0.24  # Equity index Put Skew
+    df_clean, meta = process_options_chain_black76(df_raw, underlying_price=25000.0)
+
+    skew = extract_rr_bf(df_clean, atm_strike=meta["atm_strike"])
+    assert skew.regime == SkewRegime.BEARISH_PUT_SKEW
+    assert skew.rr25 < 0
+
+    sz_long = size_nq_contracts(equity_usd=10000.0, risk_pct=1.0, sl_pts=25.0, gex_regime="LONG_GAMMA")
+    sz_short = size_nq_contracts(equity_usd=10000.0, risk_pct=1.0, sl_pts=25.0, gex_regime="SHORT_GAMMA")
+    assert sz_long.recommended_mnq == 2
+    assert sz_short.recommended_mnq == 1
+
+    candles = [
+        {"time": 1700000000 + i * 60, "open": 25000 + i * 2, "high": 25010 + i * 2, "low": 24995 + i * 2, "close": 25008 + i * 2, "volume": 500 + i * 20}
+        for i in range(30)
+    ]
+    vpin = compute_vpin_bvc(candles)
+    kyle = compute_rolling_kyle_lambda_ols(candles)
+    assert 5.0 <= vpin["vpin_pct"] <= 99.0
+    assert kyle["kyle_lambda_ols"] > 0
+
+    flow = reconstruct_institutional_orderflow(df_clean, spot_price=25000.0, m5_tape={"chart_candles": candles})
+    assert "vpin_pct" in flow and "flip_integrity_label" in flow
+
+    mat = compute_tactical_intraday_matrix(
+        spot=25000.0, strike_above=25050.0, next_above=25100.0,
+        strike_below=24950.0, next_below=24900.0, step=50.0,
+        call_wall=25500.0, put_wall=24500.0, zero_gamma=24980.0,
+        major_up_wall=25500.0, major_down_wall=24500.0,
+        has_up_air_pocket=False, has_down_air_pocket=False,
+        regime="LONG_GAMMA", atr_5m=22.0,
+    )
+    assert mat["fade"]["sl_dist"] >= 20.0
+    assert mat["squeeze"]["sl_dist"] >= 20.0
+
+    ladder = precompute_squeeze_ladder(df_clean["strike"].tolist(), call_wall=meta["call_wall"], put_wall=meta["put_wall"])
+    assert len(ladder) == len(df_clean)
+
+
+def test_adr031_adr032_v4_cockpit_and_zero_bs_node_runtime():
+    """Verify 2-Panel Side-by-Side (ADR-032), JS Vectorized Greeks (ADR-031), and Zero-BS candles."""
+    df_raw = generate_benchmark_nq_chain(spot=25000.0)
+    df_clean, meta = process_options_chain_black76(df_raw, underlying_price=25000.0)
+    meta["feed_honesty"] = "DELAYED_YAHOO_10M"
+    meta["options_source_label"] = "YFINANCE_QQQ_PROXY"
+    fig = build_plotly_terminal(df_clean, meta)
+    html = generate_html_terminal(df_clean, meta, fig)
+
+    # ADR-032 2-Panel Side-by-Side & Volume Profile
+    assert "neiro-profile-wrapper" in html
+    assert "neiro-profile-canvas" in html
+    assert "computeVolumeProfile" in html
+    assert "tactical-3s-command-bar" in html
+    assert "YAHOO NQ=F (~10m DELAY)" in html
+
+    # ADR-031 Client-side Black-76 Vectorized Engine
+    assert "recomputeLiveGreeksAndWalls" in html
+
+    # Zero-BS Policy: no Math.random() in generateRealisticNqCandles
+    m_gen = re.search(r"function generateRealisticNqCandles\(.*?\n    \}", html, re.DOTALL)
+    assert m_gen is not None
+    assert "Math.random" not in m_gen.group(0)
+
+    node_path = shutil.which("node")
+    if node_path:
+        scripts = re.findall(r"<script>(.*?)</script>", html, re.DOTALL)
+        js_main = scripts[-1]
+        # Execute recomputeLiveGreeksAndWalls and computeVolumeProfile in Node.js sandbox
+        harness = """
+        const window = {};
+        const document = {
+            getElementById: () => null,
+            querySelectorAll: () => [],
+            addEventListener: () => {},
+        };
+        window.addEventListener = () => {};
+        """ + js_main + """
+        const t0 = performance.now();
+        for (let i = 0; i < 200; i++) recomputeLiveGreeksAndWalls(25000 + (i % 50));
+        const dt = performance.now() - t0;
+        computeVolumeProfile([
+            {time: 1700000000, open: 25000, high: 25020, low: 24990, close: 25015, volume: 1200},
+            {time: 1700000060, open: 25015, high: 25030, low: 25005, close: 25025, volume: 900},
+        ]);
+        if (!Number.isFinite(window.INITIAL_META.total_net_gex)) throw new Error('NaN total_net_gex');
+        if (sessionPocPrice === null) throw new Error('POC not computed');
+        console.log(JSON.stringify({ok: true, ms200: dt, poc: sessionPocPrice, gex: window.INITIAL_META.total_net_gex}));
+        """
+        res = subprocess.run([node_path, "-"], input=harness, capture_output=True, text=True)
+        assert res.returncode == 0, f"Node runtime failed: {res.stderr}"
+        out = json.loads(res.stdout.strip().splitlines()[-1])
+        assert out["ok"] is True
+        assert out["ms200"] < 500.0
