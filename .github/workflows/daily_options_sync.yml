@@ -105,5 +105,5 @@ jobs:
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/options_prices_NQZ26.csv index.html version.json tactical_levels.json exports/nq_tactical_levels.json exports/version.json || true
-          git diff --staged --quiet || (git commit -m "chore(data): auto-sync Nasdaq NQ options chain and v4.0 cockpit [skip ci]" && git pull --rebase -X theirs origin main && git push)
+          git add data/options_prices_NQZ26.csv index.html version.json tactical_levels.json exports/nq_tactical_levels.json exports/version.json exports/index.html exports/latest_nq_dashboard.html || true
+          git diff --staged --quiet || (git commit -m "chore(data): auto-sync Nasdaq NQ options chain and v4.0 cockpit [skip ci]" && git pull --rebase --autostash -X theirs origin main && git push)
