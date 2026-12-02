@@ -1,76 +1,76 @@
 {
-  "timestamp": "2026-12-02T12:21:33.252996+00:00",
-  "synced_at_vn": "02/12/2026 19:21:33 VN",
+  "timestamp": "2026-12-02T12:22:20.582958+00:00",
+  "synced_at_vn": "02/12/2026 19:22:20 VN",
   "symbol": "QQQ",
   "futures_symbol": "NQ=F",
   "source": "yfinance",
   "feed_honesty": "DELAYED_YAHOO_10M",
   "is_benchmark_fallback": false,
   "metrics": {
-    "spot_price": 27360.25,
-    "s_implied": 27330.19,
-    "spot_mt5": 27360.25,
+    "spot_price": 27364.75,
+    "s_implied": 27334.18,
+    "spot_mt5": 27364.75,
     "basis_offset": 0.0,
-    "multiplier": 2.4488,
-    "atm_strike": 27360.0,
-    "atm_straddle": 291.97,
-    "atm_delta": 0.5018,
-    "atm_gamma": 0.002321,
-    "sigma_atm": 0.4258,
-    "expected_move_1s": 365.92,
-    "intraday_rule16_move": 728.18,
-    "upper_band_1s": 27726.17,
-    "lower_band_1s": 26994.33,
-    "upper_band_2s": 28092.1,
-    "lower_band_2s": 26628.4,
-    "call_wall": 27401.0,
+    "multiplier": 2.4484,
+    "atm_strike": 27364.0,
+    "atm_straddle": 292.02,
+    "atm_delta": 0.503,
+    "atm_gamma": 0.002323,
+    "sigma_atm": 0.4262,
+    "expected_move_1s": 365.99,
+    "intraday_rule16_move": 728.86,
+    "upper_band_1s": 27730.74,
+    "lower_band_1s": 26998.76,
+    "upper_band_2s": 28096.72,
+    "lower_band_2s": 26632.78,
+    "call_wall": 27405.0,
     "call_wall_oi": 2368,
-    "call_wall_power": 5.3484,
+    "call_wall_power": 5.3551,
     "call_wall_siege": 7.35,
     "call_wall_regime": "MAGNET_WALL",
-    "major_call_oi_wall": 27564.0,
-    "put_wall": 27360.0,
+    "major_call_oi_wall": 27569.0,
+    "put_wall": 27364.0,
     "put_wall_oi": 3217,
-    "put_wall_power": 7.4672,
+    "put_wall_power": 7.4716,
     "put_wall_siege": 7.7,
     "put_wall_regime": "MAGNET_WALL",
-    "major_put_oi_wall": 26543.0,
-    "major_up_wall": 27482.0,
-    "major_down_wall": 27278.0,
+    "major_put_oi_wall": 26547.0,
+    "major_up_wall": 27487.0,
+    "major_down_wall": 27283.0,
     "has_up_air_pocket": false,
     "has_down_air_pocket": false,
-    "pin_risk_magnet": 26543.0,
-    "total_net_gex": 332.78,
-    "total_net_vex": -8.93,
-    "total_net_chex": 248.26,
+    "pin_risk_magnet": 26547.0,
+    "total_net_gex": 333.17,
+    "total_net_vex": -8.92,
+    "total_net_chex": 248.63,
     "total_net_thex": -5.36,
     "total_theta": -5.36,
-    "total_net_delta_contracts": 25229.2,
+    "total_net_delta_contracts": 29697.3,
     "delta_tilt_label": "NGHI\u00caNG CALL (BULLISH)",
-    "max_tilt_strike": 26543.0,
-    "max_tilt_contracts": 4248.9,
-    "rr25": 0.0353,
+    "max_tilt_strike": 26547.0,
+    "max_tilt_contracts": 4249.3,
+    "rr25": 0.0348,
     "bf25": 0.005,
     "skew_label": "BULLISH CALL SKEW (D\u00d2NG TI\u1ec0N FOMO MUA CALL PH\u00c1 \u0110\u1ec8NH)",
     "skew_short": "BULLISH CALL SKEW",
-    "abs_gex_strike": 27237.0,
-    "zero_gamma_flip": 27260.05,
+    "abs_gex_strike": 27242.0,
+    "zero_gamma_flip": 27264.58,
     "air_pockets": [],
     "regime": "POSITIVE_GAMMA_MEAN_REVERTING",
     "regime_description": "Dealer h\u1ea5p th\u1ee5 bi\u1ebfn \u0111\u1ed9ng (B\u00e1n khi t\u0103ng, Mua khi gi\u1ea3m). N\u00e9n ch\u1eb7t bi\u00ean \u0111\u1ed9, \u01b0u ti\u00ean Fade Reversal.",
     "step": 40.0,
     "buffer_val": 6.0,
-    "squeeze_trigger": 27513.3,
-    "waterfall_trigger": 27199.11,
-    "strike_above": 27401.0,
-    "next_above": 27442.0,
-    "strike_below": 27360.0,
-    "next_below": 27319.0,
-    "secondary_support": 27319.0,
+    "squeeze_trigger": 27517.32,
+    "waterfall_trigger": 27203.08,
+    "strike_above": 27405.0,
+    "next_above": 27446.0,
+    "strike_below": 27364.0,
+    "next_below": 27323.0,
+    "secondary_support": 27323.0,
     "raw_source": "yfinance",
     "options_source_label": "YFINANCE_QQQ_PROXY",
-    "effective_multiplier": 2.4488,
-    "dte_days": 0.36004605414351853,
+    "effective_multiplier": 2.4484,
+    "dte_days": 0.3594916924074074,
     "risk_free_rate": 0.0421,
     "is_benchmark_fallback": false,
     "is_data_stale": false,
@@ -84,9 +84,9 @@
     "feed_honesty": "DELAYED_YAHOO_10M",
     "is_delayed_feed": true,
     "futures_feed": "YAHOO NQ=F (DELAYED ~10m)",
-    "atr_5m": 21.3,
+    "atr_5m": 21.29,
     "institutional_orderflow": {
-      "implied_forward_price": 27360.25,
+      "implied_forward_price": 27364.75,
       "forward_dislocation_pts": 0.0,
       "parity_z_score": 0.0,
       "dislocation_regime": "SYNCHRONIZED_PARITY",
@@ -98,7 +98,7 @@
       "options_flow_label": "C\u00c2N B\u1eb0NG HEDGING (+0 H\u0110 NQ)",
       "whale_initiations": [
         {
-          "strike": 27360.0,
+          "strike": 27364.0,
           "side": "CALL",
           "volume": 48392,
           "oi": 5210,
@@ -107,7 +107,7 @@
           "aggressor": "BUY_TO_OPEN (LIFT ASK)"
         },
         {
-          "strike": 26951.0,
+          "strike": 26956.0,
           "side": "PUT",
           "volume": 35612,
           "oi": 6854,
@@ -116,7 +116,7 @@
           "aggressor": "BUY_TO_OPEN (LIFT ASK)"
         },
         {
-          "strike": 27156.0,
+          "strike": 27160.0,
           "side": "PUT",
           "volume": 29859,
           "oi": 3915,
@@ -125,7 +125,7 @@
           "aggressor": "BUY_TO_OPEN (LIFT ASK)"
         },
         {
-          "strike": 27156.0,
+          "strike": 27160.0,
           "side": "CALL",
           "volume": 24671,
           "oi": 2352,
@@ -134,7 +134,7 @@
           "aggressor": "BUY_TO_OPEN (LIFT ASK)"
         },
         {
-          "strike": 27360.0,
+          "strike": 27364.0,
           "side": "PUT",
           "volume": 24776,
           "oi": 3217,
@@ -145,7 +145,7 @@
       ],
       "top_flow_strikes": [
         {
-          "strike": 27360.0,
+          "strike": 27364.0,
           "call_vol": 48392,
           "put_vol": 24776,
           "total_vol": 73168,
@@ -159,7 +159,7 @@
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         {
-          "strike": 27156.0,
+          "strike": 27160.0,
           "call_vol": 24671,
           "put_vol": 29859,
           "total_vol": 54530,
@@ -173,7 +173,7 @@
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         {
-          "strike": 27278.0,
+          "strike": 27283.0,
           "call_vol": 20526,
           "put_vol": 23281,
           "total_vol": 43807,
@@ -187,7 +187,7 @@
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         {
-          "strike": 26951.0,
+          "strike": 26956.0,
           "call_vol": 5408,
           "put_vol": 35612,
           "total_vol": 41020,
@@ -201,7 +201,7 @@
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         {
-          "strike": 27319.0,
+          "strike": 27323.0,
           "call_vol": 19246,
           "put_vol": 20962,
           "total_vol": 40208,
@@ -215,7 +215,7 @@
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         {
-          "strike": 27237.0,
+          "strike": 27242.0,
           "call_vol": 16286,
           "put_vol": 22478,
           "total_vol": 38764,
@@ -230,8 +230,8 @@
         }
       ],
       "per_strike_flow": {
-        "16334.0": {
-          "strike": 16334.0,
+        "16337.0": {
+          "strike": 16337.0,
           "call_vol": 0,
           "put_vol": 2,
           "total_vol": 2,
@@ -244,8 +244,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "16538.0": {
-          "strike": 16538.0,
+        "16541.0": {
+          "strike": 16541.0,
           "call_vol": 0,
           "put_vol": 2,
           "total_vol": 2,
@@ -258,8 +258,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "16743.0": {
-          "strike": 16743.0,
+        "16745.0": {
+          "strike": 16745.0,
           "call_vol": 0,
           "put_vol": 2,
           "total_vol": 2,
@@ -272,8 +272,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "16947.0": {
-          "strike": 16947.0,
+        "16950.0": {
+          "strike": 16950.0,
           "call_vol": 0,
           "put_vol": 2,
           "total_vol": 2,
@@ -286,8 +286,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "17355.0": {
-          "strike": 17355.0,
+        "17358.0": {
+          "strike": 17358.0,
           "call_vol": 0,
           "put_vol": 2,
           "total_vol": 2,
@@ -300,8 +300,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "18376.0": {
-          "strike": 18376.0,
+        "18379.0": {
+          "strike": 18379.0,
           "call_vol": 1,
           "put_vol": 5497,
           "total_vol": 5498,
@@ -314,8 +314,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "18784.0": {
-          "strike": 18784.0,
+        "18787.0": {
+          "strike": 18787.0,
           "call_vol": 0,
           "put_vol": 2470,
           "total_vol": 2470,
@@ -328,8 +328,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "18989.0": {
-          "strike": 18989.0,
+        "18992.0": {
+          "strike": 18992.0,
           "call_vol": 0,
           "put_vol": 2191,
           "total_vol": 2191,
@@ -342,8 +342,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "19193.0": {
-          "strike": 19193.0,
+        "19196.0": {
+          "strike": 19196.0,
           "call_vol": 0,
           "put_vol": 2015,
           "total_vol": 2015,
@@ -356,8 +356,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "19397.0": {
-          "strike": 19397.0,
+        "19400.0": {
+          "strike": 19400.0,
           "call_vol": 0,
           "put_vol": 215,
           "total_vol": 215,
@@ -370,8 +370,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "19601.0": {
-          "strike": 19601.0,
+        "19604.0": {
+          "strike": 19604.0,
           "call_vol": 0,
           "put_vol": 540,
           "total_vol": 540,
@@ -384,8 +384,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "19805.0": {
-          "strike": 19805.0,
+        "19809.0": {
+          "strike": 19809.0,
           "call_vol": 0,
           "put_vol": 960,
           "total_vol": 960,
@@ -398,8 +398,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "20009.0": {
-          "strike": 20009.0,
+        "20013.0": {
+          "strike": 20013.0,
           "call_vol": 0,
           "put_vol": 585,
           "total_vol": 585,
@@ -412,8 +412,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "20214.0": {
-          "strike": 20214.0,
+        "20217.0": {
+          "strike": 20217.0,
           "call_vol": 0,
           "put_vol": 639,
           "total_vol": 639,
@@ -426,8 +426,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "20418.0": {
-          "strike": 20418.0,
+        "20421.0": {
+          "strike": 20421.0,
           "call_vol": 9,
           "put_vol": 1076,
           "total_vol": 1085,
@@ -440,8 +440,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "20622.0": {
-          "strike": 20622.0,
+        "20625.0": {
+          "strike": 20625.0,
           "call_vol": 0,
           "put_vol": 28,
           "total_vol": 28,
@@ -454,8 +454,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "20826.0": {
-          "strike": 20826.0,
+        "20830.0": {
+          "strike": 20830.0,
           "call_vol": 0,
           "put_vol": 23,
           "total_vol": 23,
@@ -468,8 +468,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "21030.0": {
-          "strike": 21030.0,
+        "21034.0": {
+          "strike": 21034.0,
           "call_vol": 0,
           "put_vol": 148,
           "total_vol": 148,
@@ -482,8 +482,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "21235.0": {
-          "strike": 21235.0,
+        "21238.0": {
+          "strike": 21238.0,
           "call_vol": 0,
           "put_vol": 6,
           "total_vol": 6,
@@ -496,8 +496,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "21439.0": {
-          "strike": 21439.0,
+        "21442.0": {
+          "strike": 21442.0,
           "call_vol": 0,
           "put_vol": 180,
           "total_vol": 180,
@@ -510,8 +510,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "21643.0": {
-          "strike": 21643.0,
+        "21646.0": {
+          "strike": 21646.0,
           "call_vol": 8,
           "put_vol": 282,
           "total_vol": 290,
@@ -524,8 +524,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "21847.0": {
-          "strike": 21847.0,
+        "21851.0": {
+          "strike": 21851.0,
           "call_vol": 0,
           "put_vol": 181,
           "total_vol": 181,
@@ -538,8 +538,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "22051.0": {
-          "strike": 22051.0,
+        "22055.0": {
+          "strike": 22055.0,
           "call_vol": 0,
           "put_vol": 813,
           "total_vol": 813,
@@ -552,8 +552,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "22255.0": {
-          "strike": 22255.0,
+        "22259.0": {
+          "strike": 22259.0,
           "call_vol": 0,
           "put_vol": 21,
           "total_vol": 21,
@@ -566,8 +566,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "22460.0": {
-          "strike": 22460.0,
+        "22463.0": {
+          "strike": 22463.0,
           "call_vol": 2,
           "put_vol": 4,
           "total_vol": 6,
@@ -580,8 +580,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "22664.0": {
-          "strike": 22664.0,
+        "22667.0": {
+          "strike": 22667.0,
           "call_vol": 6,
           "put_vol": 1426,
           "total_vol": 1432,
@@ -594,8 +594,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "22868.0": {
-          "strike": 22868.0,
+        "22872.0": {
+          "strike": 22872.0,
           "call_vol": 3,
           "put_vol": 150,
           "total_vol": 153,
@@ -608,8 +608,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "23072.0": {
-          "strike": 23072.0,
+        "23076.0": {
+          "strike": 23076.0,
           "call_vol": 0,
           "put_vol": 586,
           "total_vol": 586,
@@ -622,8 +622,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "23276.0": {
-          "strike": 23276.0,
+        "23280.0": {
+          "strike": 23280.0,
           "call_vol": 0,
           "put_vol": 1288,
           "total_vol": 1288,
@@ -636,8 +636,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "23480.0": {
-          "strike": 23480.0,
+        "23484.0": {
+          "strike": 23484.0,
           "call_vol": 5,
           "put_vol": 832,
           "total_vol": 837,
@@ -650,8 +650,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "23685.0": {
-          "strike": 23685.0,
+        "23689.0": {
+          "strike": 23689.0,
           "call_vol": 19,
           "put_vol": 257,
           "total_vol": 276,
@@ -664,8 +664,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "23889.0": {
-          "strike": 23889.0,
+        "23893.0": {
+          "strike": 23893.0,
           "call_vol": 3,
           "put_vol": 1254,
           "total_vol": 1257,
@@ -678,12 +678,12 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24093.0": {
-          "strike": 24093.0,
+        "24097.0": {
+          "strike": 24097.0,
           "call_vol": 3,
           "put_vol": 640,
           "total_vol": 643,
-          "call_oi": 0,
+          "call_oi": 28,
           "put_oi": 2083,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -692,12 +692,12 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24297.0": {
-          "strike": 24297.0,
+        "24301.0": {
+          "strike": 24301.0,
           "call_vol": 7,
           "put_vol": 376,
           "total_vol": 383,
-          "call_oi": 0,
+          "call_oi": 7,
           "put_oi": 947,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -706,8 +706,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24501.0": {
-          "strike": 24501.0,
+        "24505.0": {
+          "strike": 24505.0,
           "call_vol": 11,
           "put_vol": 574,
           "total_vol": 585,
@@ -720,8 +720,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24542.0": {
-          "strike": 24542.0,
+        "24546.0": {
+          "strike": 24546.0,
           "call_vol": 2,
           "put_vol": 14,
           "total_vol": 16,
@@ -734,8 +734,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24583.0": {
-          "strike": 24583.0,
+        "24587.0": {
+          "strike": 24587.0,
           "call_vol": 0,
           "put_vol": 334,
           "total_vol": 334,
@@ -748,8 +748,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24624.0": {
-          "strike": 24624.0,
+        "24628.0": {
+          "strike": 24628.0,
           "call_vol": 0,
           "put_vol": 30,
           "total_vol": 30,
@@ -762,8 +762,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24665.0": {
-          "strike": 24665.0,
+        "24669.0": {
+          "strike": 24669.0,
           "call_vol": 2,
           "put_vol": 27,
           "total_vol": 29,
@@ -776,8 +776,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24706.0": {
-          "strike": 24706.0,
+        "24710.0": {
+          "strike": 24710.0,
           "call_vol": 28,
           "put_vol": 149,
           "total_vol": 177,
@@ -790,8 +790,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24746.0": {
-          "strike": 24746.0,
+        "24750.0": {
+          "strike": 24750.0,
           "call_vol": 3,
           "put_vol": 292,
           "total_vol": 295,
@@ -804,8 +804,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24787.0": {
-          "strike": 24787.0,
+        "24791.0": {
+          "strike": 24791.0,
           "call_vol": 3,
           "put_vol": 56,
           "total_vol": 59,
@@ -818,8 +818,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24828.0": {
-          "strike": 24828.0,
+        "24832.0": {
+          "strike": 24832.0,
           "call_vol": 0,
           "put_vol": 23,
           "total_vol": 23,
@@ -832,8 +832,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24869.0": {
-          "strike": 24869.0,
+        "24873.0": {
+          "strike": 24873.0,
           "call_vol": 1,
           "put_vol": 24,
           "total_vol": 25,
@@ -846,8 +846,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24910.0": {
-          "strike": 24910.0,
+        "24914.0": {
+          "strike": 24914.0,
           "call_vol": 5,
           "put_vol": 189,
           "total_vol": 194,
@@ -860,8 +860,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24951.0": {
-          "strike": 24951.0,
+        "24955.0": {
+          "strike": 24955.0,
           "call_vol": 2,
           "put_vol": 247,
           "total_vol": 249,
@@ -874,8 +874,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "24991.0": {
-          "strike": 24991.0,
+        "24995.0": {
+          "strike": 24995.0,
           "call_vol": 6,
           "put_vol": 193,
           "total_vol": 199,
@@ -888,8 +888,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25032.0": {
-          "strike": 25032.0,
+        "25036.0": {
+          "strike": 25036.0,
           "call_vol": 9,
           "put_vol": 449,
           "total_vol": 458,
@@ -902,8 +902,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25073.0": {
-          "strike": 25073.0,
+        "25077.0": {
+          "strike": 25077.0,
           "call_vol": 15,
           "put_vol": 112,
           "total_vol": 127,
@@ -916,8 +916,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25114.0": {
-          "strike": 25114.0,
+        "25118.0": {
+          "strike": 25118.0,
           "call_vol": 21,
           "put_vol": 741,
           "total_vol": 762,
@@ -930,8 +930,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25155.0": {
-          "strike": 25155.0,
+        "25159.0": {
+          "strike": 25159.0,
           "call_vol": 4,
           "put_vol": 337,
           "total_vol": 341,
@@ -944,8 +944,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25196.0": {
-          "strike": 25196.0,
+        "25200.0": {
+          "strike": 25200.0,
           "call_vol": 18,
           "put_vol": 999,
           "total_vol": 1017,
@@ -958,8 +958,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25236.0": {
-          "strike": 25236.0,
+        "25241.0": {
+          "strike": 25241.0,
           "call_vol": 40,
           "put_vol": 2004,
           "total_vol": 2044,
@@ -972,8 +972,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25277.0": {
-          "strike": 25277.0,
+        "25281.0": {
+          "strike": 25281.0,
           "call_vol": 6,
           "put_vol": 553,
           "total_vol": 559,
@@ -986,8 +986,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25318.0": {
-          "strike": 25318.0,
+        "25322.0": {
+          "strike": 25322.0,
           "call_vol": 80,
           "put_vol": 1424,
           "total_vol": 1504,
@@ -1000,12 +1000,12 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25359.0": {
-          "strike": 25359.0,
+        "25363.0": {
+          "strike": 25363.0,
           "call_vol": 20,
           "put_vol": 1001,
           "total_vol": 1021,
-          "call_oi": 0,
+          "call_oi": 535,
           "put_oi": 609,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1014,26 +1014,26 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25400.0": {
-          "strike": 25400.0,
+        "25404.0": {
+          "strike": 25404.0,
           "call_vol": 120,
           "put_vol": 362,
           "total_vol": 482,
-          "call_oi": 0,
+          "call_oi": 154,
           "put_oi": 442,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
-          "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "is_whale_new_oi": false,
+          "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25441.0": {
-          "strike": 25441.0,
+        "25445.0": {
+          "strike": 25445.0,
           "call_vol": 6,
           "put_vol": 593,
           "total_vol": 599,
-          "call_oi": 0,
+          "call_oi": 48,
           "put_oi": 513,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1042,12 +1042,12 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25481.0": {
-          "strike": 25481.0,
+        "25486.0": {
+          "strike": 25486.0,
           "call_vol": 3,
           "put_vol": 235,
           "total_vol": 238,
-          "call_oi": 0,
+          "call_oi": 72,
           "put_oi": 263,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1056,26 +1056,26 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25522.0": {
-          "strike": 25522.0,
+        "25526.0": {
+          "strike": 25526.0,
           "call_vol": 249,
           "put_vol": 832,
           "total_vol": 1081,
-          "call_oi": 0,
+          "call_oi": 531,
           "put_oi": 1231,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
-          "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "is_whale_new_oi": false,
+          "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25563.0": {
-          "strike": 25563.0,
+        "25567.0": {
+          "strike": 25567.0,
           "call_vol": 30,
           "put_vol": 151,
           "total_vol": 181,
-          "call_oi": 0,
+          "call_oi": 63,
           "put_oi": 968,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1084,8 +1084,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25604.0": {
-          "strike": 25604.0,
+        "25608.0": {
+          "strike": 25608.0,
           "call_vol": 100,
           "put_vol": 291,
           "total_vol": 391,
@@ -1098,8 +1098,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25645.0": {
-          "strike": 25645.0,
+        "25649.0": {
+          "strike": 25649.0,
           "call_vol": 6,
           "put_vol": 2679,
           "total_vol": 2685,
@@ -1112,8 +1112,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25686.0": {
-          "strike": 25686.0,
+        "25690.0": {
+          "strike": 25690.0,
           "call_vol": 7,
           "put_vol": 601,
           "total_vol": 608,
@@ -1126,8 +1126,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25726.0": {
-          "strike": 25726.0,
+        "25731.0": {
+          "strike": 25731.0,
           "call_vol": 235,
           "put_vol": 2403,
           "total_vol": 2638,
@@ -1140,8 +1140,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25767.0": {
-          "strike": 25767.0,
+        "25771.0": {
+          "strike": 25771.0,
           "call_vol": 8,
           "put_vol": 1545,
           "total_vol": 1553,
@@ -1154,8 +1154,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25808.0": {
-          "strike": 25808.0,
+        "25812.0": {
+          "strike": 25812.0,
           "call_vol": 7,
           "put_vol": 429,
           "total_vol": 436,
@@ -1168,8 +1168,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25849.0": {
-          "strike": 25849.0,
+        "25853.0": {
+          "strike": 25853.0,
           "call_vol": 2,
           "put_vol": 451,
           "total_vol": 453,
@@ -1182,8 +1182,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25890.0": {
-          "strike": 25890.0,
+        "25894.0": {
+          "strike": 25894.0,
           "call_vol": 6,
           "put_vol": 841,
           "total_vol": 847,
@@ -1196,8 +1196,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25931.0": {
-          "strike": 25931.0,
+        "25935.0": {
+          "strike": 25935.0,
           "call_vol": 158,
           "put_vol": 1847,
           "total_vol": 2005,
@@ -1210,8 +1210,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "25971.0": {
-          "strike": 25971.0,
+        "25976.0": {
+          "strike": 25976.0,
           "call_vol": 10,
           "put_vol": 5091,
           "total_vol": 5101,
@@ -1224,8 +1224,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26012.0": {
-          "strike": 26012.0,
+        "26017.0": {
+          "strike": 26017.0,
           "call_vol": 134,
           "put_vol": 1194,
           "total_vol": 1328,
@@ -1238,8 +1238,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26053.0": {
-          "strike": 26053.0,
+        "26057.0": {
+          "strike": 26057.0,
           "call_vol": 9,
           "put_vol": 2491,
           "total_vol": 2500,
@@ -1252,8 +1252,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26094.0": {
-          "strike": 26094.0,
+        "26098.0": {
+          "strike": 26098.0,
           "call_vol": 11,
           "put_vol": 699,
           "total_vol": 710,
@@ -1266,26 +1266,26 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26135.0": {
-          "strike": 26135.0,
+        "26139.0": {
+          "strike": 26139.0,
           "call_vol": 79,
           "put_vol": 6851,
           "total_vol": 6930,
-          "call_oi": 0,
+          "call_oi": 346,
           "put_oi": 5940,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26176.0": {
-          "strike": 26176.0,
+        "26180.0": {
+          "strike": 26180.0,
           "call_vol": 20,
           "put_vol": 1454,
           "total_vol": 1474,
-          "call_oi": 0,
+          "call_oi": 170,
           "put_oi": 1222,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1294,12 +1294,12 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26216.0": {
-          "strike": 26216.0,
+        "26221.0": {
+          "strike": 26221.0,
           "call_vol": 20,
           "put_vol": 1347,
           "total_vol": 1367,
-          "call_oi": 0,
+          "call_oi": 104,
           "put_oi": 610,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1308,22 +1308,22 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26257.0": {
-          "strike": 26257.0,
+        "26262.0": {
+          "strike": 26262.0,
           "call_vol": 571,
           "put_vol": 2580,
           "total_vol": 3151,
-          "call_oi": 0,
+          "call_oi": 1065,
           "put_oi": 1570,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26298.0": {
-          "strike": 26298.0,
+        "26302.0": {
+          "strike": 26302.0,
           "call_vol": 65,
           "put_vol": 3596,
           "total_vol": 3661,
@@ -1336,54 +1336,54 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26339.0": {
-          "strike": 26339.0,
+        "26343.0": {
+          "strike": 26343.0,
           "call_vol": 355,
           "put_vol": 7662,
           "total_vol": 8017,
-          "call_oi": 0,
+          "call_oi": 509,
           "put_oi": 4874,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26380.0": {
-          "strike": 26380.0,
+        "26384.0": {
+          "strike": 26384.0,
           "call_vol": 137,
           "put_vol": 2936,
           "total_vol": 3073,
-          "call_oi": 0,
+          "call_oi": 249,
           "put_oi": 1497,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26421.0": {
-          "strike": 26421.0,
+        "26425.0": {
+          "strike": 26425.0,
           "call_vol": 58,
           "put_vol": 1774,
           "total_vol": 1832,
-          "call_oi": 0,
+          "call_oi": 135,
           "put_oi": 684,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26461.0": {
-          "strike": 26461.0,
+        "26466.0": {
+          "strike": 26466.0,
           "call_vol": 24,
           "put_vol": 3597,
           "total_vol": 3621,
-          "call_oi": 0,
+          "call_oi": 278,
           "put_oi": 1323,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1392,22 +1392,22 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26502.0": {
-          "strike": 26502.0,
+        "26507.0": {
+          "strike": 26507.0,
           "call_vol": 81,
           "put_vol": 2942,
           "total_vol": 3023,
-          "call_oi": 0,
+          "call_oi": 132,
           "put_oi": 1649,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26543.0": {
-          "strike": 26543.0,
+        "26547.0": {
+          "strike": 26547.0,
           "call_vol": 751,
           "put_vol": 16822,
           "total_vol": 17573,
@@ -1420,8 +1420,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26584.0": {
-          "strike": 26584.0,
+        "26588.0": {
+          "strike": 26588.0,
           "call_vol": 163,
           "put_vol": 2972,
           "total_vol": 3135,
@@ -1434,8 +1434,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26625.0": {
-          "strike": 26625.0,
+        "26629.0": {
+          "strike": 26629.0,
           "call_vol": 86,
           "put_vol": 2817,
           "total_vol": 2903,
@@ -1448,8 +1448,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26666.0": {
-          "strike": 26666.0,
+        "26670.0": {
+          "strike": 26670.0,
           "call_vol": 111,
           "put_vol": 3513,
           "total_vol": 3624,
@@ -1462,8 +1462,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26706.0": {
-          "strike": 26706.0,
+        "26711.0": {
+          "strike": 26711.0,
           "call_vol": 166,
           "put_vol": 3481,
           "total_vol": 3647,
@@ -1476,8 +1476,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26747.0": {
-          "strike": 26747.0,
+        "26752.0": {
+          "strike": 26752.0,
           "call_vol": 568,
           "put_vol": 23082,
           "total_vol": 23650,
@@ -1490,8 +1490,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26788.0": {
-          "strike": 26788.0,
+        "26793.0": {
+          "strike": 26793.0,
           "call_vol": 435,
           "put_vol": 16489,
           "total_vol": 16924,
@@ -1504,8 +1504,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26829.0": {
-          "strike": 26829.0,
+        "26833.0": {
+          "strike": 26833.0,
           "call_vol": 664,
           "put_vol": 5421,
           "total_vol": 6085,
@@ -1518,8 +1518,8 @@
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26870.0": {
-          "strike": 26870.0,
+        "26874.0": {
+          "strike": 26874.0,
           "call_vol": 807,
           "put_vol": 7339,
           "total_vol": 8146,
@@ -1532,8 +1532,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26911.0": {
-          "strike": 26911.0,
+        "26915.0": {
+          "strike": 26915.0,
           "call_vol": 1362,
           "put_vol": 7580,
           "total_vol": 8942,
@@ -1546,8 +1546,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26951.0": {
-          "strike": 26951.0,
+        "26956.0": {
+          "strike": 26956.0,
           "call_vol": 5408,
           "put_vol": 35612,
           "total_vol": 41020,
@@ -1560,8 +1560,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "26992.0": {
-          "strike": 26992.0,
+        "26997.0": {
+          "strike": 26997.0,
           "call_vol": 4451,
           "put_vol": 11327,
           "total_vol": 15778,
@@ -1574,8 +1574,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27033.0": {
-          "strike": 27033.0,
+        "27038.0": {
+          "strike": 27038.0,
           "call_vol": 6604,
           "put_vol": 11396,
           "total_vol": 18000,
@@ -1588,8 +1588,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27074.0": {
-          "strike": 27074.0,
+        "27078.0": {
+          "strike": 27078.0,
           "call_vol": 7138,
           "put_vol": 11559,
           "total_vol": 18697,
@@ -1602,8 +1602,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27115.0": {
-          "strike": 27115.0,
+        "27119.0": {
+          "strike": 27119.0,
           "call_vol": 8925,
           "put_vol": 15954,
           "total_vol": 24879,
@@ -1616,8 +1616,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27156.0": {
-          "strike": 27156.0,
+        "27160.0": {
+          "strike": 27160.0,
           "call_vol": 24671,
           "put_vol": 29859,
           "total_vol": 54530,
@@ -1630,8 +1630,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27196.0": {
-          "strike": 27196.0,
+        "27201.0": {
+          "strike": 27201.0,
           "call_vol": 11094,
           "put_vol": 15403,
           "total_vol": 26497,
@@ -1644,8 +1644,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27237.0": {
-          "strike": 27237.0,
+        "27242.0": {
+          "strike": 27242.0,
           "call_vol": 16286,
           "put_vol": 22478,
           "total_vol": 38764,
@@ -1658,8 +1658,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27278.0": {
-          "strike": 27278.0,
+        "27283.0": {
+          "strike": 27283.0,
           "call_vol": 20526,
           "put_vol": 23281,
           "total_vol": 43807,
@@ -1672,8 +1672,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27319.0": {
-          "strike": 27319.0,
+        "27323.0": {
+          "strike": 27323.0,
           "call_vol": 19246,
           "put_vol": 20962,
           "total_vol": 40208,
@@ -1686,8 +1686,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27360.0": {
-          "strike": 27360.0,
+        "27364.0": {
+          "strike": 27364.0,
           "call_vol": 48392,
           "put_vol": 24776,
           "total_vol": 73168,
@@ -1700,8 +1700,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27401.0": {
-          "strike": 27401.0,
+        "27405.0": {
+          "strike": 27405.0,
           "call_vol": 17416,
           "put_vol": 5608,
           "total_vol": 23024,
@@ -1714,8 +1714,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27442.0": {
-          "strike": 27442.0,
+        "27446.0": {
+          "strike": 27446.0,
           "call_vol": 13814,
           "put_vol": 3424,
           "total_vol": 17238,
@@ -1728,8 +1728,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27482.0": {
-          "strike": 27482.0,
+        "27487.0": {
+          "strike": 27487.0,
           "call_vol": 10973,
           "put_vol": 3078,
           "total_vol": 14051,
@@ -1742,8 +1742,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27523.0": {
-          "strike": 27523.0,
+        "27528.0": {
+          "strike": 27528.0,
           "call_vol": 13412,
           "put_vol": 579,
           "total_vol": 13991,
@@ -1756,8 +1756,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27564.0": {
-          "strike": 27564.0,
+        "27569.0": {
+          "strike": 27569.0,
           "call_vol": 26248,
           "put_vol": 1913,
           "total_vol": 28161,
@@ -1770,8 +1770,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27605.0": {
-          "strike": 27605.0,
+        "27609.0": {
+          "strike": 27609.0,
           "call_vol": 8227,
           "put_vol": 632,
           "total_vol": 8859,
@@ -1784,8 +1784,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27646.0": {
-          "strike": 27646.0,
+        "27650.0": {
+          "strike": 27650.0,
           "call_vol": 10767,
           "put_vol": 207,
           "total_vol": 10974,
@@ -1798,8 +1798,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27687.0": {
-          "strike": 27687.0,
+        "27691.0": {
+          "strike": 27691.0,
           "call_vol": 10651,
           "put_vol": 488,
           "total_vol": 11139,
@@ -1812,8 +1812,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27727.0": {
-          "strike": 27727.0,
+        "27732.0": {
+          "strike": 27732.0,
           "call_vol": 6099,
           "put_vol": 88,
           "total_vol": 6187,
@@ -1826,8 +1826,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27768.0": {
-          "strike": 27768.0,
+        "27773.0": {
+          "strike": 27773.0,
           "call_vol": 14583,
           "put_vol": 492,
           "total_vol": 15075,
@@ -1840,8 +1840,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27809.0": {
-          "strike": 27809.0,
+        "27814.0": {
+          "strike": 27814.0,
           "call_vol": 4130,
           "put_vol": 4,
           "total_vol": 4134,
@@ -1854,8 +1854,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27850.0": {
-          "strike": 27850.0,
+        "27854.0": {
+          "strike": 27854.0,
           "call_vol": 4762,
           "put_vol": 10,
           "total_vol": 4772,
@@ -1868,8 +1868,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27891.0": {
-          "strike": 27891.0,
+        "27895.0": {
+          "strike": 27895.0,
           "call_vol": 2995,
           "put_vol": 2,
           "total_vol": 2997,
@@ -1882,8 +1882,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27932.0": {
-          "strike": 27932.0,
+        "27936.0": {
+          "strike": 27936.0,
           "call_vol": 2136,
           "put_vol": 27,
           "total_vol": 2163,
@@ -1896,8 +1896,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "27972.0": {
-          "strike": 27972.0,
+        "27977.0": {
+          "strike": 27977.0,
           "call_vol": 4580,
           "put_vol": 11,
           "total_vol": 4591,
@@ -1910,8 +1910,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28013.0": {
-          "strike": 28013.0,
+        "28018.0": {
+          "strike": 28018.0,
           "call_vol": 1065,
           "put_vol": 5,
           "total_vol": 1070,
@@ -1924,8 +1924,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28054.0": {
-          "strike": 28054.0,
+        "28059.0": {
+          "strike": 28059.0,
           "call_vol": 663,
           "put_vol": 2,
           "total_vol": 665,
@@ -1938,8 +1938,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28095.0": {
-          "strike": 28095.0,
+        "28100.0": {
+          "strike": 28100.0,
           "call_vol": 3459,
           "put_vol": 1,
           "total_vol": 3460,
@@ -1952,8 +1952,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28136.0": {
-          "strike": 28136.0,
+        "28140.0": {
+          "strike": 28140.0,
           "call_vol": 773,
           "put_vol": 2,
           "total_vol": 775,
@@ -1966,12 +1966,12 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28177.0": {
-          "strike": 28177.0,
+        "28181.0": {
+          "strike": 28181.0,
           "call_vol": 3062,
           "put_vol": 5,
           "total_vol": 3067,
-          "call_oi": 0,
+          "call_oi": 2608,
           "put_oi": 0,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1980,12 +1980,12 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28217.0": {
-          "strike": 28217.0,
+        "28222.0": {
+          "strike": 28222.0,
           "call_vol": 650,
           "put_vol": 10,
           "total_vol": 660,
-          "call_oi": 0,
+          "call_oi": 578,
           "put_oi": 0,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -1994,12 +1994,12 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28258.0": {
-          "strike": 28258.0,
+        "28263.0": {
+          "strike": 28263.0,
           "call_vol": 622,
           "put_vol": 6,
           "total_vol": 628,
-          "call_oi": 0,
+          "call_oi": 487,
           "put_oi": 0,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -2008,8 +2008,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28299.0": {
-          "strike": 28299.0,
+        "28304.0": {
+          "strike": 28304.0,
           "call_vol": 1401,
           "put_vol": 4,
           "total_vol": 1405,
@@ -2022,8 +2022,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28340.0": {
-          "strike": 28340.0,
+        "28345.0": {
+          "strike": 28345.0,
           "call_vol": 1189,
           "put_vol": 0,
           "total_vol": 1189,
@@ -2036,8 +2036,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28381.0": {
-          "strike": 28381.0,
+        "28385.0": {
+          "strike": 28385.0,
           "call_vol": 1510,
           "put_vol": 6,
           "total_vol": 1516,
@@ -2050,8 +2050,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28422.0": {
-          "strike": 28422.0,
+        "28426.0": {
+          "strike": 28426.0,
           "call_vol": 119,
           "put_vol": 0,
           "total_vol": 119,
@@ -2064,8 +2064,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28462.0": {
-          "strike": 28462.0,
+        "28467.0": {
+          "strike": 28467.0,
           "call_vol": 366,
           "put_vol": 0,
           "total_vol": 366,
@@ -2078,8 +2078,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28503.0": {
-          "strike": 28503.0,
+        "28508.0": {
+          "strike": 28508.0,
           "call_vol": 425,
           "put_vol": 0,
           "total_vol": 425,
@@ -2092,8 +2092,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28544.0": {
-          "strike": 28544.0,
+        "28549.0": {
+          "strike": 28549.0,
           "call_vol": 271,
           "put_vol": 1,
           "total_vol": 272,
@@ -2106,8 +2106,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28585.0": {
-          "strike": 28585.0,
+        "28590.0": {
+          "strike": 28590.0,
           "call_vol": 899,
           "put_vol": 3,
           "total_vol": 902,
@@ -2120,8 +2120,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28626.0": {
-          "strike": 28626.0,
+        "28630.0": {
+          "strike": 28630.0,
           "call_vol": 358,
           "put_vol": 0,
           "total_vol": 358,
@@ -2134,8 +2134,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28667.0": {
-          "strike": 28667.0,
+        "28671.0": {
+          "strike": 28671.0,
           "call_vol": 107,
           "put_vol": 0,
           "total_vol": 107,
@@ -2148,8 +2148,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28707.0": {
-          "strike": 28707.0,
+        "28712.0": {
+          "strike": 28712.0,
           "call_vol": 3,
           "put_vol": 0,
           "total_vol": 3,
@@ -2162,8 +2162,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28748.0": {
-          "strike": 28748.0,
+        "28753.0": {
+          "strike": 28753.0,
           "call_vol": 10,
           "put_vol": 0,
           "total_vol": 10,
@@ -2176,8 +2176,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28789.0": {
-          "strike": 28789.0,
+        "28794.0": {
+          "strike": 28794.0,
           "call_vol": 344,
           "put_vol": 3,
           "total_vol": 347,
@@ -2190,8 +2190,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28830.0": {
-          "strike": 28830.0,
+        "28835.0": {
+          "strike": 28835.0,
           "call_vol": 108,
           "put_vol": 0,
           "total_vol": 108,
@@ -2204,8 +2204,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28871.0": {
-          "strike": 28871.0,
+        "28876.0": {
+          "strike": 28876.0,
           "call_vol": 256,
           "put_vol": 0,
           "total_vol": 256,
@@ -2218,8 +2218,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28912.0": {
-          "strike": 28912.0,
+        "28916.0": {
+          "strike": 28916.0,
           "call_vol": 193,
           "put_vol": 0,
           "total_vol": 193,
@@ -2232,8 +2232,8 @@
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28952.0": {
-          "strike": 28952.0,
+        "28957.0": {
+          "strike": 28957.0,
           "call_vol": 12,
           "put_vol": 0,
           "total_vol": 12,
@@ -2246,8 +2246,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "28993.0": {
-          "strike": 28993.0,
+        "28998.0": {
+          "strike": 28998.0,
           "call_vol": 399,
           "put_vol": 1,
           "total_vol": 400,
@@ -2260,8 +2260,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29034.0": {
-          "strike": 29034.0,
+        "29039.0": {
+          "strike": 29039.0,
           "call_vol": 206,
           "put_vol": 0,
           "total_vol": 206,
@@ -2274,8 +2274,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29075.0": {
-          "strike": 29075.0,
+        "29080.0": {
+          "strike": 29080.0,
           "call_vol": 2,
           "put_vol": 0,
           "total_vol": 2,
@@ -2288,8 +2288,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29116.0": {
-          "strike": 29116.0,
+        "29121.0": {
+          "strike": 29121.0,
           "call_vol": 15,
           "put_vol": 0,
           "total_vol": 15,
@@ -2302,8 +2302,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29157.0": {
-          "strike": 29157.0,
+        "29161.0": {
+          "strike": 29161.0,
           "call_vol": 27,
           "put_vol": 0,
           "total_vol": 27,
@@ -2316,8 +2316,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29197.0": {
-          "strike": 29197.0,
+        "29202.0": {
+          "strike": 29202.0,
           "call_vol": 167,
           "put_vol": 0,
           "total_vol": 167,
@@ -2330,8 +2330,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29402.0": {
-          "strike": 29402.0,
+        "29406.0": {
+          "strike": 29406.0,
           "call_vol": 162,
           "put_vol": 1,
           "total_vol": 163,
@@ -2344,22 +2344,22 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29606.0": {
-          "strike": 29606.0,
+        "29611.0": {
+          "strike": 29611.0,
           "call_vol": 200,
           "put_vol": 0,
           "total_vol": 200,
-          "call_oi": 0,
+          "call_oi": 250,
           "put_oi": 0,
           "signed_call": 0.0,
           "signed_put": 0.0,
           "dealer_hedge_nq": 0.0,
-          "is_whale_new_oi": true,
-          "whale_side": "CALL",
+          "is_whale_new_oi": false,
+          "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "29810.0": {
-          "strike": 29810.0,
+        "29815.0": {
+          "strike": 29815.0,
           "call_vol": 234,
           "put_vol": 15,
           "total_vol": 249,
@@ -2372,8 +2372,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "30014.0": {
-          "strike": 30014.0,
+        "30019.0": {
+          "strike": 30019.0,
           "call_vol": 4,
           "put_vol": 0,
           "total_vol": 4,
@@ -2386,8 +2386,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "30218.0": {
-          "strike": 30218.0,
+        "30223.0": {
+          "strike": 30223.0,
           "call_vol": 2,
           "put_vol": 0,
           "total_vol": 2,
@@ -2400,8 +2400,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "30627.0": {
-          "strike": 30627.0,
+        "30632.0": {
+          "strike": 30632.0,
           "call_vol": 6,
           "put_vol": 0,
           "total_vol": 6,
@@ -2414,8 +2414,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "30831.0": {
-          "strike": 30831.0,
+        "30836.0": {
+          "strike": 30836.0,
           "call_vol": 1,
           "put_vol": 0,
           "total_vol": 1,
@@ -2428,8 +2428,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "31443.0": {
-          "strike": 31443.0,
+        "31449.0": {
+          "strike": 31449.0,
           "call_vol": 2,
           "put_vol": 0,
           "total_vol": 2,
@@ -2442,8 +2442,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "32056.0": {
-          "strike": 32056.0,
+        "32061.0": {
+          "strike": 32061.0,
           "call_vol": 5,
           "put_vol": 0,
           "total_vol": 5,
@@ -2456,8 +2456,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "32668.0": {
-          "strike": 32668.0,
+        "32674.0": {
+          "strike": 32674.0,
           "call_vol": 5,
           "put_vol": 0,
           "total_vol": 5,
@@ -2470,8 +2470,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "33077.0": {
-          "strike": 33077.0,
+        "33082.0": {
+          "strike": 33082.0,
           "call_vol": 10,
           "put_vol": 0,
           "total_vol": 10,
@@ -2484,8 +2484,8 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "33281.0": {
-          "strike": 33281.0,
+        "33286.0": {
+          "strike": 33286.0,
           "call_vol": 10,
           "put_vol": 0,
           "total_vol": 10,
@@ -2498,12 +2498,12 @@
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
-        "34506.0": {
-          "strike": 34506.0,
+        "34512.0": {
+          "strike": 34512.0,
           "call_vol": 10,
           "put_vol": 0,
           "total_vol": 10,
-          "call_oi": 0,
+          "call_oi": 20,
           "put_oi": 0,
           "signed_call": 0.0,
           "signed_put": 0.0,
@@ -2513,26 +2513,26 @@
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         }
       },
-      "bvc_cvd_contracts": -310.9,
-      "bvc_buy_pct": 41.9,
-      "vpin_pct": 45.8,
+      "bvc_cvd_contracts": 23.0,
+      "bvc_buy_pct": 50.7,
+      "vpin_pct": 44.7,
       "vpin_regime": "ELEVATED_IMBALANCE",
-      "vpin_label": "\u26a0\ufe0f VPIN 45.8% [L\u1ec6CH D\u00d2NG L\u1ec6NH \u2014 GI\u1ea2M SIZE LIMIT]",
-      "kyle_lambda_ols": 32.12,
+      "vpin_label": "\u26a0\ufe0f VPIN 44.7% [L\u1ec6CH D\u00d2NG L\u1ec6NH \u2014 GI\u1ea2M SIZE LIMIT]",
+      "kyle_lambda_ols": 36.73,
       "kyle_lambda_regime": "NORMAL_LIQUIDITY",
-      "kyle_lambda_label": "THANH KHO\u1ea2N S\u1ed4 L\u1ec6NH B\u00ccNH TH\u01af\u1edcNG (\u03bb_OLS=32.12)",
+      "kyle_lambda_label": "THANH KHO\u1ea2N S\u1ed4 L\u1ec6NH B\u00ccNH TH\u01af\u1edcNG (\u03bb_OLS=36.73)",
       "flip_integrity_regime": "FAKE_BULL_TRAP",
       "flip_integrity_label": "\ud83d\udea8 B\u1eaaY FAKEOUT (BULL TRAP): V\u01af\u1ee2T GAMMA NH\u01afNG MM \u0110ANG X\u1ea2 \u0110\u00c8 (D\u1ec4 B\u1eca \u0110\u1ea0P S\u1eacP)",
       "flip_integrity_color": "#F87171",
       "dynamic_vacuum": {
         "vacuum_active": false,
         "regime": "NORMAL_DEPTH",
-        "label_vi": "\u0110\u1ed8 S\u00c2U TH\u1eca TR\u01af\u1edcNG \u1ed4N \u0110\u1ecaNH (RS Z=+0.0)",
-        "illiq_latest": 5.8e-07,
+        "label_vi": "\u0110\u1ed8 S\u00c2U TH\u1eca TR\u01af\u1edcNG \u1ed4N \u0110\u1ecaNH (RS Z=-0.0)",
+        "illiq_latest": 1.05e-06,
         "illiq_q95": 3.21e-06,
-        "illiq_percentile": 24.1,
-        "rs_latest": 0.000203,
-        "rs_z_score": 0.01,
+        "illiq_percentile": 41.4,
+        "rs_latest": 0.0002,
+        "rs_z_score": -0.01,
         "session_tag": "LONDON_DEEP",
         "vacuum_bar_times": []
       },
@@ -2569,76 +2569,79 @@
         }
       ],
       "post_sweep_execution": {
-        "post_sweep_regime": "MONITORING",
-        "allow_reversal": false,
-        "direction": "NONE",
-        "entry_style": "WAIT_SWEEP_CONFIRMATION",
-        "target_zone": [],
-        "label_vi": "THEO D\u00d5I \u2014 CH\u1edc T\u00cdN HI\u1ec6U QU\u00c9T & H\u1ea4P TH\u1ee4 T\u1ea0I WALL"
+        "post_sweep_regime": "POST_SWEEP_V_SHAPE",
+        "allow_reversal": true,
+        "direction": "BULLISH",
+        "entry_style": "MARKET_OR_STOP_BREAK",
+        "target_zone": [
+          27367.0,
+          27367.0
+        ],
+        "label_vi": "V-SHAPE BULLISH: V\u00c0O L\u1ec6NH X\u00c1C NH\u1eacN SAU H\u1ea4P TH\u1ee4 (27,367.0)"
       },
       "vrp_label": "\ud83d\udfe2 VRP D\u01af\u01a0NG (+26.0v | IV 42.6% > RV 16.6%) \u2014 \u01afU TI\u00caN FADE",
       "vrp_spread_pct": 25.99,
       "session_name": "LONDON_DEEP",
       "session_desc": "PHI\u00caN \u00c2U / PRE-MARKET M\u1ef8",
-      "bayesian_conviction_rho": 0.53,
+      "bayesian_conviction_rho": 0.54,
       "kelly_fraction_mult": 1.0,
       "informed_action_badge": "\ud83d\udfe2 AN TO\u00c0N \u0110\u00c1NH \u0110\u1ea2O CHI\u1ec0U T\u1ea0I WALL (VPIN TH\u1ea4P)",
       "informed_action_color": "#4ADE80",
       "cta_badge": "\u26a1 DOUBLE CTA CONFLUENCE",
-      "cta_desc": "C\u1ea3 \u0111\u1ec9nh H20 (27,385) & \u0111\u00e1y L20 (27,336) tr\u00f9ng Wall Dealer"
+      "cta_desc": "C\u1ea3 \u0111\u1ec9nh H20 (27,384) & \u0111\u00e1y L20 (27,336) tr\u00f9ng Wall Dealer"
     },
-    "tactical_call_wall": 27401.0,
-    "tactical_put_wall": 27360.0
+    "tactical_call_wall": 27405.0,
+    "tactical_put_wall": 27364.0
   },
   "tactical_recommendations": [
     {
       "level_name": "CALL WALL #1",
-      "level_price_nq": 27401.0,
+      "level_price_nq": 27405.0,
       "state": "DORMANT",
       "action": "MONITORING",
-      "entry_guide": "Dung ngoai quan sat. Gia cach level 40.8 diem NQ.",
-      "stop_loss_nq": 27421.0,
-      "take_profit_nq": 27330.19,
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 40.2 diem NQ.",
+      "stop_loss_nq": 27425.0,
+      "take_profit_nq": 27334.18,
       "risk_warning": "Chua co phan ung vi mo."
     },
     {
       "level_name": "PUT WALL #1",
-      "level_price_nq": 27360.0,
+      "level_price_nq": 27364.0,
       "state": "ABSORPTION_DEFENDED",
       "action": "FADE_REVERSAL",
-      "entry_guide": "Canh Limit Buy khi nen rut chan tren 27360.0. Muc tieu ve Pivot 27330.2.",
-      "stop_loss_nq": 27345.0,
-      "take_profit_nq": 27330.19,
+      "entry_guide": "Canh Limit Buy khi nen rut chan tren 27364.0. Muc tieu ve Pivot 27334.2.",
+      "stop_loss_nq": 27349.0,
+      "take_profit_nq": 27334.18,
       "risk_warning": "Dealer dang hap thu ban, chan do thanh cong."
     },
     {
       "level_name": "ATM SYNTHETIC PIVOT",
-      "level_price_nq": 27330.19,
+      "level_price_nq": 27334.18,
       "state": "DORMANT",
       "action": "MONITORING",
-      "entry_guide": "Dung ngoai quan sat. Gia cach level 30.1 diem NQ.",
-      "stop_loss_nq": 27310.19,
-      "take_profit_nq": 27401.0,
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 30.6 diem NQ.",
+      "stop_loss_nq": 27314.18,
+      "take_profit_nq": 27405.0,
       "risk_warning": "Chua co phan ung vi mo."
     },
     {
       "level_name": "PIN RISK MAGNET",
-      "level_price_nq": 26543.0,
+      "level_price_nq": 26547.0,
       "state": "DORMANT",
       "action": "MONITORING",
-      "entry_guide": "Dung ngoai quan sat. Gia cach level 817.2 diem NQ.",
-      "stop_loss_nq": 26523.0,
-      "take_profit_nq": 27401.0,
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 817.8 diem NQ.",
+      "stop_loss_nq": 26527.0,
+      "take_profit_nq": 27405.0,
       "risk_warning": "Chua co phan ung vi mo."
     },
     {
       "level_name": "GAMMA FLIP POINT",
-      "level_price_nq": 27260.05,
+      "level_price_nq": 27264.58,
       "state": "DORMANT",
       "action": "MONITORING",
       "entry_guide": "Dung ngoai quan sat. Gia cach level 100.2 diem NQ.",
-      "stop_loss_nq": 27240.05,
-      "take_profit_nq": 27401.0,
+      "stop_loss_nq": 27244.58,
+      "take_profit_nq": 27405.0,
       "risk_warning": "Chua co phan ung vi mo."
     }
   ]
