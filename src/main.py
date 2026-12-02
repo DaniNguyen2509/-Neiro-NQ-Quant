@@ -32,7 +32,7 @@ def run_pipeline(
     print("[*] [Neiro-NQ-Quant] Starting E-mini Nasdaq Quant Pipeline (QQQ -> NQ=F)")
     print("=" * 80)
 
-    output_paths = [output_html, "exports/index.html"] if export_html else [output_html]
+    output_paths = [output_html, "exports/index.html", "index.html"] if export_html else [output_html]
     print(f"[*] Processing Black-76 Quant Matrix (Basis: {basis:+0.1f}, Multiplier: {multiplier})...")
     build_and_export_dashboard(
         csv_path=input_csv or "data/options_prices_NQZ26.csv",
@@ -42,6 +42,7 @@ def run_pipeline(
         source="csv" if input_csv else "yfinance",
         spot=spot,
         json_output_path=output_json,
+        write_root_artifacts=True,
     )
 
     drive_root = None

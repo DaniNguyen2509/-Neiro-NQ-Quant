@@ -3,18 +3,19 @@ name: CME E-mini Nasdaq Options Automated Sync & Tactical Terminal (Neiro-NQ-Qua
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'README.md'
-      - 'docs/**'
+    paths:
+      - '.github/workflows/daily_options_sync.yml'
+      - 'src/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - 'config/settings.toml'
   schedule:
-    # 1. Chot Open Interest ngay moi tu CME Clearing (07:15 VN = 00:15 UTC):
-    - cron: '15 0 * * 1-5'
-    # 2. Phien Au (14:30 VN = 07:30 UTC):
-    - cron: '30 7 * * 1-5'
-    # 3. Phien My Pre-market (19:45 VN = 12:45 UTC):
-    - cron: '45 12 * * 1-5'
-    # 4. Phien My Cao diem & Xuyen suot phien (Moi 1 tieng tu 20:45 den 02:45 VN = 13:45 den 19:45 UTC):
-    - cron: '45 13,14,15,16,17,18,19 * * 1-5'
+    # 1. Chot Open Interest ngay moi tu CME/OCC (07:17 VN = 00:17 UTC):
+    - cron: '17 0 * * 1-5'
+    # 2. Phien Au & Pre-US Radar (12:47, 14:47, 18:47 VN):
+    - cron: '47 5,7,11 * * 1-5'
+    # 3. Phien My & 0DTE Power Hour (19:17 - 03:47 VN, moi 30p):
+    - cron: '17,47 12,13,14,15,16,17,18,19,20 * * 1-5'
   workflow_dispatch:
     inputs:
       basis:
@@ -23,13 +24,15 @@ on:
         default: '0.0'
         type: string
       source:
-        description: 'Options Data Source (yfinance = free & fast, csv = offline snapshot)'
+        description: 'Options Data Source (yfinance = QQQ proxy, csv = snapshot)'
         required: false
         default: 'yfinance'
         type: choice
         options:
           - yfinance
           - csv
+  repository_dispatch:
+    types: [sync-options, sync_options]
 
 concurrency:
   group: options-sync
@@ -42,7 +45,7 @@ permissions:
 
 jobs:
   sync-and-deploy:
-    name: Sync Nasdaq Options & Deploy Tactical Terminal
+    name: Sync Nasdaq Options & Deploy v4.0 Tactical Terminal
     runs-on: ubuntu-latest
 
     steps:
@@ -58,14 +61,25 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pandas plotly scipy numpy yfinance requests pyarrow duckdb
+          pip install -r requirements.txt pytest
 
-      - name: Generate Plotly Tactical HTML Dashboard (Fast & Free)
+      - name: Run Automated Test Suite
+        run: |
+          python -m pytest tests/ -v --tb=short
+
+      - name: Generate v4.0 Tactical HTML Dashboard & Verify OI Gate
         run: |
           BASIS_VAL="${{ github.event.inputs.basis || '0.0' }}"
           DATA_SOURCE="${{ github.event.inputs.source || 'yfinance' }}"
-          echo "[*] Running Neiro-NQ-Quant with Source: $DATA_SOURCE, Basis: $BASIS_VAL..."
-          python -m src.hud.html_dashboard --source "$DATA_SOURCE" --basis "$BASIS_VAL" --output exports/latest_nq_dashboard.html exports/index.html
+          python -m src.hud.html_dashboard --source "$DATA_SOURCE" --basis "$BASIS_VAL" --output exports/latest_nq_dashboard.html exports/index.html index.html
+          python -c "
+          import pandas as pd
+          from src.collector.validator import validate_options_frame
+          df = pd.read_csv('data/options_prices_NQZ26.csv')
+          res = validate_options_frame(df, reference_price=float(df['strike'].median()))
+          assert res.ok, '; '.join(res.errors)
+          print('[VERIFIED] Options CSV OI > 0 and strike coverage passed:', len(df), 'strikes')
+          "
           ls -lh exports/
 
       - name: Upload Tactical Dashboard Artifacts
@@ -75,6 +89,7 @@ jobs:
           path: |
             exports/latest_nq_dashboard.html
             exports/index.html
+            exports/version.json
             exports/nq_tactical_levels.json
             data/options_prices_NQZ26.csv
           retention-days: 7
@@ -90,5 +105,5 @@ jobs:
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/options_prices_NQZ26.csv exports/nq_tactical_levels.json || true
-          git diff --staged --quiet || (git commit -m "chore(data): auto-sync Nasdaq NQ options chain [skip ci]" && git push)
+          git add data/options_prices_NQZ26.csv index.html version.json tactical_levels.json exports/nq_tactical_levels.json exports/version.json || true
+          git diff --staged --quiet || (git commit -m "chore(data): auto-sync Nasdaq NQ options chain and v4.0 cockpit [skip ci]" && git pull --rebase -X theirs origin main && git push)

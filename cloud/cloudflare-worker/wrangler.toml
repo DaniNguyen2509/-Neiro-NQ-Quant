@@ -1,0 +1,21 @@
+name = "neiro-nq-feed"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["allow_custom_ports"]
+
+[vars]
+# "auto" serves Yahoo NQ=F (~10m delay) until cTrader OAuth token is bound & symbol verified.
+# WARNING: Pepperstone cTrader typically offers NAS100 (Cash Index CFD) rather than 0-basis NQ Futures;
+# verify symbol & basis offset before enabling "ctrader_only".
+FEED_MODE = "auto"
+CTRADER_ENV = "demo"
+CTRADER_SYMBOL = "NAS100"
+ALLOWED_ORIGIN = "*"
+
+[[durable_objects.bindings]]
+name = "FEED_DO"
+class_name = "CTraderFeedDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CTraderFeedDO"]
