@@ -4,12 +4,14 @@ compatibility_date = "2024-11-01"
 compatibility_flags = ["allow_custom_ports"]
 
 [vars]
-# "auto" serves Yahoo NQ=F (~10m delay) until cTrader OAuth token is bound & symbol verified.
-# WARNING: Pepperstone cTrader typically offers NAS100 (Cash Index CFD) rather than 0-basis NQ Futures;
-# verify symbol & basis offset before enabling "ctrader_only".
+# "auto" serves Yahoo NQ=F (~10m delay) until cTrader OAuth token is bound via /auth/url.
+# Once OAuth token is stored in FEED_DO, Zero-Mixing Guard streams cTrader 0s WebSocket exclusively.
 FEED_MODE = "auto"
 CTRADER_ENV = "demo"
-CTRADER_SYMBOL = "NAS100"
+# "AUTO" prefers Futures CFD (*F / NQ*) if listed on Pepperstone, else falls back to NAS100 Cash CFD.
+CTRADER_SYMBOL = "AUTO"
+# Set numeric offset (e.g. "-193.0") in Cloudflare Variables if your account only lists NAS100 Cash CFD and you want NQ=F alignment.
+BASIS_OFFSET = "0.0"
 ALLOWED_ORIGIN = "*"
 
 [[durable_objects.bindings]]

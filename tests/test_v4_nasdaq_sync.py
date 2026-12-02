@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime
 import json
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -170,3 +171,58 @@ def test_adr031_adr032_v4_cockpit_and_zero_bs_node_runtime():
         out = json.loads(res.stdout.strip().splitlines()[-1])
         assert out["ok"] is True
         assert out["ms200"] < 500.0
+
+
+def test_cloudflare_worker_syntax_and_contracts():
+    """Verify cloud/cloudflare-worker/worker.js executes cleanly and enforces cTrader/basis/503 contracts."""
+    node_path = shutil.which("node")
+    if not node_path:
+        return
+
+    worker_path = Path(__file__).resolve().parents[1] / "cloud" / "cloudflare-worker" / "worker.js"
+    src = worker_path.read_text(encoding="utf-8")
+    # Strip Cloudflare-specific module import/export for Node VM verification
+    body = re.sub(r'^\s*import\s+\{\s*DurableObject\s*\}\s+from\s+"cloudflare:workers";\s*', "", src, flags=re.MULTILINE)
+    body = re.sub(r'export\s+class\s+CTraderFeedDO\s+extends\s+DurableObject', "class CTraderFeedDO extends DurableObject", body)
+    body = re.sub(r'export\s+default\s+\{', "const WorkerDefault = {", body)
+    body = re.sub(r'export\s+\{[\s\S]*?\};\s*$', "", body)
+
+    harness = """
+    class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } }
+    """ + body + """
+    (async () => {
+        const bar = decodeCTraderTrendbar({ low: 2720000000, deltaOpen: 500000, deltaHigh: 1500000, deltaClose: 1000000, utcTimestampInMinutes: 29000000, volume: 12 }, 2, -193.0);
+        if (!bar || Math.abs(bar.low - 27007.0) > 1e-6 || Math.abs(bar.close - 27017.0) > 1e-6) {
+            throw new Error('decodeCTraderTrendbar basis offset failed: ' + JSON.stringify(bar));
+        }
+        const matched = findMatchingCTraderSymbol([
+            { symbolId: 1, symbolName: 'NAS100', digits: 2 },
+            { symbolId: 2, symbolName: 'NAS100F', digits: 2 },
+        ], 'AUTO');
+        if (!matched || matched.symbolName !== 'NAS100F' || !isNasdaqFuturesCfd('NAS100F') || isNasdaqFuturesCfd('NAS100')) {
+            throw new Error('findMatchingCTraderSymbol priority check failed');
+        }
+        const r503 = await WorkerDefault.fetch(new Request('https://example.workers.dev/?tf=1m'), { FEED_MODE: 'ctrader_only' });
+        if (r503.status !== 503) throw new Error('Expected 503 when ctrader_only has no secrets, got ' + r503.status);
+
+        const rAuth = await WorkerDefault.fetch(new Request('https://neiro-nq-feed.example.workers.dev/auth/url'), { CTRADER_CLIENT_ID: 'demo_id' });
+        const authJson = await rAuth.json();
+        if (rAuth.status !== 200 || !authJson.authorize_url.includes('scope=accounts')) {
+            throw new Error('Unexpected /auth/url response: ' + JSON.stringify(authJson));
+        }
+
+        const rHealth = await WorkerDefault.fetch(new Request('https://neiro-nq-feed.example.workers.dev/health'), { FEED_MODE: 'auto', BASIS_OFFSET: '-193.0' });
+        const healthJson = await rHealth.json();
+        if (rHealth.status !== 200 || healthJson.basis_offset !== -193.0) {
+            throw new Error('Unexpected /health response: ' + JSON.stringify(healthJson));
+        }
+        console.log(JSON.stringify({ ok: true, symbol: matched.symbolName, status503: r503.status }));
+    })().catch(e => { console.error(e); process.exit(1); });
+    """
+    res = subprocess.run([node_path, "--input-type=module", "-"], input=harness, capture_output=True, text=True)
+    assert res.returncode == 0, f"Worker contract test failed: {res.stderr}"
+    out = json.loads(res.stdout.strip().splitlines()[-1])
+    assert out["ok"] is True
+    assert out["symbol"] == "NAS100F"
+    assert out["status503"] == 503
+
