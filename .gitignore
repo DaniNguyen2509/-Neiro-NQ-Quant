@@ -58,6 +58,7 @@ exports/*
 !exports/latest_nq_dashboard.html
 !exports/index.html
 !exports/nq_tactical_levels.json
+!exports/version.json
 
 # IDE & OS
 .vscode/
