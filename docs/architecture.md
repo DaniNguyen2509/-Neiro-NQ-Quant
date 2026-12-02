@@ -80,19 +80,20 @@ Hệ thống được thiết kế theo tư duy **Cloud-Native 100% & Zero-Waste
 
 ### 1. Lưới Cron Đa Tầng Pre-Session Radar & Dual-Stage 0DTE
 
-Hệ thống thiết lập **3 Khối Cron chuyên biệt** (`14 lần chạy/ngày, Thứ 2 - Thứ 6`) trong file workflow [`.github/workflows/daily_options_sync.yml`](file:///c:/Users/Daniel/Documents/My-Projects/Neiro-NQ-Quant/.github/workflows/daily_options_sync.yml):
+Hệ thống thiết lập **3 Khối Cron chuyên biệt** (`10 lần chạy/ngày, Thứ 2 - Thứ 6`) trong file workflow [`.github/workflows/daily_options_sync.yml`](file:///c:/Users/Daniel/Documents/My-Projects/Neiro-NQ-Quant/.github/workflows/daily_options_sync.yml):
 
 ```yaml
 on:
   schedule:
-    # 1. Chot Open Interest ngay moi tu CME Clearing (07:15 VN):
+    # 1. Chot Open Interest ngay moi tu CME Clearing (07:15 VN = 00:15 UTC):
     - cron: '15 0 * * 1-5'
 
-    # 2. Phien Au 2 nac (Pre-Europe & In-Session Europe thich ung ca 2 mua):
-    - cron: '30 5,6,7,8 * * 1-5'
+    # 2. Phien Au (14:30 VN = 07:30 UTC):
+    - cron: '30 7 * * 1-5'
 
-    # 3. Phien My don tin vi mo (18:45 VN), gio cao diem NYSE & 0DTE Power Hour (02:45 VN):
-    - cron: '45 11,12,13,14,15,16,17,18,19 * * 1-5'
+    # 3. Phien My Pre-market & Cao diem xuyen suot phien (19:45 -> 02:45 VN):
+    - cron: '45 12 * * 1-5'
+    - cron: '45 13,14,15,16,17,18,19 * * 1-5'
 ```
 
 #### Ma trận Lịch trình Tác chiến (UTC vs Giờ Việt Nam):
@@ -261,7 +262,7 @@ stateDiagram-v2
 
 ## VI. THIẾT KẾ GIAO DIỆN TÁC CHIẾN ĐA CHẾ ĐỘ DUAL-VIEW
 
-Giao diện HTML độc lập được tạo bởi [`src/hud/html_dashboard.py`](file:///c:/Users/Daniel/Documents/My-Projects/Neiro-NQ-Quant/src/hud/html_dashboard.py) (với [`src/dashboard/html_dashboard.py`](file:///c:/Users/Daniel/Documents/My-Projects/Neiro-NQ-Quant/src/dashboard/html_dashboard.py) đóng vai trò là alias tương thích ngược).
+Giao diện HTML độc lập được tạo bởi [`src/hud/html_dashboard.py`](file:///c:/Users/Daniel/Documents/My-Projects/Neiro-NQ-Quant/src/hud/html_dashboard.py) kết hợp với [`src/hud/neiro_terminal.py`](file:///c:/Users/Daniel/Documents/My-Projects/Neiro-NQ-Quant/src/hud/neiro_terminal.py) và [`src/hud/plotly_panel.py`](file:///c:/Users/Daniel/Documents/My-Projects/Neiro-NQ-Quant/src/hud/plotly_panel.py).
 
 ### 1. Navigation Header & Cơ chế Chuyển View (Tab Switching Engine)
 Người dùng có thể chuyển đổi tức thì giữa 2 góc nhìn thông qua các nút chuyển tab trên thanh Header:
@@ -320,13 +321,16 @@ Hệ thống hiển thị đồng thời cả giá CME Futures chuẩn và giá 
 
 | Module | File | Vai trò & Chức năng |
 |---|---|---|
+| **Config** | `src/config.py` | Đọc cấu hình runtime từ `config/settings.toml` qua `tomllib` |
 | **Collector** | `src/collector/nasdaq_collector.py` | Quét Options QQQ qua `yfinance`, tính dynamic DTE giờ NY, hàm `clean_num()`, tạo benchmark chain |
 | **Greeks Legacy** | `src/collector/greeks.py` | Lớp tính Greeks Black-Scholes cơ bản (đã chuẩn hóa Charm) |
 | **Storage** | `src/collector/storage.py` | Đọc/ghi dữ liệu Parquet và quản lý DuckDB |
 | **Black-76 Model** | `src/quant_engine/black76.py` | Định giá Black-76 cho Futures Options, bộ giải Newton-Brent IV, Greeks giải tích bậc 1 & 2 (Delta, Gamma, Vega, Vanna, Charm) |
-| **Quant Engine** | `src/quant_engine/engine.py` | Tính Net GEX, VEX, CHEX, Put-Call Parity Synthetic Pivot, Squeeze/Waterfall Triggers, Expected Move |
+| **Quant Engine** | `src/quant_engine/engine.py` | Tính Net GEX/VEX/CHEX/TEX, Zero Gamma Flip (Brent), Put-Call Parity Synthetic Pivot, Squeeze/Waterfall Triggers, Expected Move |
 | **Microstructure** | `src/quant_engine/structure.py` | Phát hiện Air Pockets, phân tích mật độ thanh khoản và cấu trúc vi mô |
 | **State Machine** | `src/quant_engine/state_machine.py` | Mô hình hóa trạng thái từng level (Dormant, Triggered, Absorption, Slicing Risk), tính toán SL/TP đa chiều |
-| **Tactical HUD** | `src/hud/html_dashboard.py` | Generator chính xuất Terminal Đa Chế Độ Dual-View (Neiro Footprint + Plotly 3-Panel) và JSON Feed |
-| **Dashboard Wrapper** | `src/dashboard/html_dashboard.py` | Wrapper tương thích ngược, import và forward toàn bộ hàm từ `src/hud/html_dashboard.py` |
+| **HUD Data Loader** | `src/hud/data_loader.py` | Nạp `yfinance`/CSV/Benchmark, chuẩn hóa Greeks & nến CME |
+| **Neiro Component** | `src/hud/neiro_terminal.py` | Component duy nhất vẽ Canvas Orderflow, Topbar, Subbar & Floating HUD |
+| **Plotly Panel** | `src/hud/plotly_panel.py` | Vẽ 3-Panel Plotly Price Ladder, KPI Cards & Bảng Kịch bản Chiến thuật |
+| **Tactical HUD** | `src/hud/html_dashboard.py` | Orchestrator Dual-View Terminal và xuất JSON Feed |
 | **Pipeline Runner** | `src/main.py` | Entrypoint điều phối luồng thực thi khép kín |

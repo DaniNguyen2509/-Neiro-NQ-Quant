@@ -120,15 +120,16 @@ Neiro-NQ-Quant/
 │   ├── spec.md                      # Đặc tả kỹ thuật cốt lõi (Source of Truth)
 │   ├── architecture.md              # Kiến trúc hệ thống Cloud-Native & Data Flow
 │   ├── database-schema.md           # Chuẩn schema Parquet, DuckDB tables & Tactical JSON
-│   ├── gold-options-architecture.md # Hướng dẫn kiến trúc & chuyển giao sang Gold Options (XAUUSD/GC)
 │   └── decisions/                   # Architecture Decision Records (ADRs)
 │       ├── ADR-001-cloud-native-options-quant-pipeline.md
-│       └── ADR-002-dual-view-terminal-and-black76-microstructure.md
+│       ├── ADR-002-dual-view-terminal-and-black76-microstructure.md
+│       └── ADR-003-cross-canvas-air-pocket-matrix-and-dynamic-visible-greeks-normalization.md
 ├── exports/
 │   ├── latest_nq_dashboard.html     # Tactical Terminal Dual-View (Neiro + Plotly 3-Panel)
 │   ├── index.html                   # Web view trực tiếp cho GitHub Pages
 │   └── nq_tactical_levels.json      # Bảng mốc chiến thuật & recommendations JSON
 ├── src/
+│   ├── config.py                    # Bộ nạp cấu hình TOML (config/settings.toml)
 │   ├── collector/
 │   │   ├── base.py                  # Base Collector interface
 │   │   ├── greeks.py                # Black-Scholes Greeks chuẩn hóa
@@ -136,21 +137,21 @@ Neiro-NQ-Quant/
 │   │   └── storage.py               # Quản lý Parquet & DuckDB
 │   ├── quant_engine/
 │   │   ├── black76.py               # Mô hình Black-76 chuẩn xác (Delta, Gamma, Vega, Vanna, Charm)
-│   │   ├── engine.py                # Lõi tính Net GEX/VEX/CHEX, Squeeze Triggers & Parity
+│   │   ├── engine.py                # Lõi tính Net GEX/VEX/CHEX/TEX, Zero Gamma Flip (Brent), Squeeze Triggers & Parity
 │   │   ├── structure.py             # Cấu trúc vi mô & Microstructure levels
 │   │   └── state_machine.py         # Level State Machine Engine & SL/TP Reversal
 │   ├── hud/
-│   │   └── html_dashboard.py        # Terminal Dual-View (Neiro Footprint + Plotly 3-Panel HUD)
-│   ├── dashboard/
-│   │   ├── html_dashboard.py        # Alias import tương thích ngược
-│   │   └── visualizer.py            # Visualizer cổ điển
+│   │   ├── data_loader.py           # Nạp & chuẩn hóa chuỗi Options + real CME candles
+│   │   ├── neiro_terminal.py        # Component Neiro Orderflow Canvas & Topbar/Subbar
+│   │   ├── plotly_panel.py          # 3-Panel Plotly Price Ladder & Tactical Playbook
+│   │   └── html_dashboard.py        # Orchestrator Dual-View Terminal & JSON Feed
 │   └── main.py                      # Pipeline entrypoint
 ├── tests/
-│   ├── test_black76_and_terminal.py # Unit tests: Black-76, Charm derivative, Parity & Anti-collision
+│   ├── test_black76_and_terminal.py # Unit tests: Black-76, Charm, Zero Gamma Flip, Parity, Terminal & JS syntax
 │   ├── test_collector.py            # Integration tests: Options collector & Dataframes
 │   ├── test_greeks.py               # Unit tests: Greeks computation & Charm finite difference
 │   ├── test_state_machine.py        # Unit tests: Level State Machine
-│   └── test_visualizer.py           # Unit tests: Dashboard rendering
+│   └── test_structure_and_air_pockets.py # Unit tests: Air Pockets & State Machine polymorphism
 ├── requirements.txt                 # Danh mục thư viện rút gọn (Loại bỏ Chromium bloat)
 ├── AGENTS.md / GEMINI.md            # Bộ quy tắc cốt lõi & Zero-Waste Mandate
 └── README.md                        # Hướng dẫn nhanh & Giới thiệu hệ thống
