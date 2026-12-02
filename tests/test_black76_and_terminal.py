@@ -201,7 +201,7 @@ def test_render_neiro_orderflow_component_standalone():
     assert "neiro_js_script" in comp
 
     # Topbar & Subbar
-    assert "SPOT CME:" in comp["nav_topbar_html"]
+    assert "NQ=F FUT:" in comp["nav_topbar_html"]
     assert "CME GLOBEX &bull; NQZ26 NASDAQ" in comp["nav_topbar_html"]
     assert "Dọn RAM" in comp["nav_topbar_html"]
     assert "NEIRO-NQ-QUANT TERMINAL" in comp["nav_topbar_html"]

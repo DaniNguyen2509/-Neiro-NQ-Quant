@@ -241,12 +241,39 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
         display: flex; flex-direction: column; gap: 3px;
         background: rgba(8, 11, 18, 0.92); border: 1px solid #1E293B; border-radius: 4px;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-        padding: 7px 11px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+        padding: 7px 28px 7px 11px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
         pointer-events: none; max-width: calc(100% - 90px);
     }
+    .neiro-floating-hud.collapsed { display: none; }
+    .hud-close-btn {
+        position: absolute; top: 5px; right: 6px;
+        pointer-events: auto; background: transparent; border: 1px solid #334155; color: #94A3B8;
+        border-radius: 3px; padding: 0 5px; font-size: 10px; line-height: 14px; cursor: pointer;
+    }
+    .hud-close-btn:hover { color: #F8FAFC; border-color: #38BDF8; }
     .hud-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hud-label { color: #94A3B8; font-weight: 700; font-size: 10px; min-width: 128px; }
     """
+
+    raw_m5_tape = meta.get("m5_tape")
+    m5_tape = raw_m5_tape if isinstance(raw_m5_tape, dict) else {}
+    chart_candles = m5_tape.get("chart_candles") or []
+    tf_candles = m5_tape.get("tf_candles") or meta.get("real_candles") or {}
+    market_open_flag = bool(m5_tape.get("market_open", True))
+
+    candles_1d = tf_candles.get("1d") or []
+    if len(candles_1d) >= 2 and float(candles_1d[-2].get("close", 0.0) or 0.0) > 0:
+        prev_close_val = float(candles_1d[-2]["close"])
+    elif len(candles_1d) == 1 and float(candles_1d[0].get("open", 0.0) or 0.0) > 0:
+        prev_close_val = float(candles_1d[0]["open"])
+    elif len(chart_candles) >= 2 and float(chart_candles[0].get("open", 0.0) or 0.0) > 0:
+        prev_close_val = float(chart_candles[0]["open"])
+    else:
+        prev_close_val = spot
+    day_chg_pts = spot - prev_close_val
+    day_chg_pct = (day_chg_pts / prev_close_val * 100.0) if prev_close_val > 0 else 0.0
+    day_chg_cls = "change-up" if day_chg_pts >= 0 else "change-down"
+    day_chg_str = f"{day_chg_pts:+.2f} ({day_chg_pct:+.2f}%)"
 
     mt5_pill = (
         f'<span class="neiro-mt5-tag" style="color:#64748B; font-size:10px;">(MT5: ~<span id="kpi-mt5-num">{spot_mt5:,.1f}</span>)</span>'
@@ -273,9 +300,9 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
 
         <div class="neiro-top-center">
             <div class="neiro-quant-pill">
-                <span class="neiro-sym-label">SPOT CME:</span>
+                <span class="neiro-sym-label">NQ=F FUT:</span>
                 <b class="neiro-price-val" id="top-ticker-price" style="color: #38BDF8;">{spot:,.2f}</b>
-                <span class="ticker-change change-up" id="top-ticker-change">+0.00 (+0.00%)</span>
+                <span class="ticker-change {day_chg_cls}" id="top-ticker-change">{day_chg_str}</span>
                 {mt5_pill}
                 <span class="neiro-win-sep">|</span>
                 <span class="neiro-pill-lbl">GEX:</span> <b id="kpi-gex-val" style="color:{regime_color};">${total_gex:+.1f}M</b>
@@ -286,6 +313,9 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
         </div>
 
         <div class="neiro-top-right">
+            <button id="btn-toggle-hud" class="timeframe-pill active" onclick="toggleFloatingHud()" title="Ẩn/hiện hộp HUD góc trái để nhìn rõ nến">
+                HUD: Hiện
+            </button>
             <button id="btn-overlay-mode" class="timeframe-pill" onclick="toggleOverlayMode()" title="Chuyển lớp phủ Chart: Tinh gọn hoặc Đầy đủ (Vanna, Charm, FVG)">
                 Lớp phủ: Tinh gọn
             </button>
@@ -320,16 +350,15 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
             <span id="live-greeks-radar" style="margin-left:4px; color:#CBD5E1;">
                 &Delta;: <b>{atm_delta:.3f}</b> | &Gamma;: <b>{atm_gamma:.5f}</b> | VANNA (VEX): <b id="sub-vex-val">${total_vex:+.1f}M</b> | CHARM (CHEX): <b id="sub-chex-val">${total_chex:+.1f}M/d</b> | THETA: <b>{total_thex_display}</b>
             </span>
-            <span style="color:#64748B; margin-left:6px;">| ATM: <b id="top-ticker-atm">{atm_strike:,.0f}</b> | IV: <b id="top-ticker-iv">{iv_pct:.1f}%</b> | Zero Gamma: <b id="sub-zg-val" style="color:#FACC15;">{zero_gamma:,.1f}</b> | 1-&sigma;: <b id="kpi-move-val" style="color:#FACC15;">&plusmn;{expected_move:,.1f}p</b></span>
+            <span style="color:#64748B; margin-left:6px;">
+                <span style="white-space:nowrap;">| ATM: <b id="top-ticker-atm">{atm_strike:,.0f}</b></span>
+                <span style="white-space:nowrap;">| IV: <b id="top-ticker-iv">{iv_pct:.1f}%</b></span>
+                <span style="white-space:nowrap;">| Zero Gamma: <b id="sub-zg-val" style="color:#FACC15;">{zero_gamma:,.1f}</b></span>
+                <span style="white-space:nowrap;">| 1-&sigma;: <b id="kpi-move-val" style="color:#FACC15;">&plusmn;{expected_move:,.1f}p</b></span>
+            </span>
         </div>
     </div>
     """
-
-    raw_m5_tape = meta.get("m5_tape")
-    m5_tape = raw_m5_tape if isinstance(raw_m5_tape, dict) else {}
-    chart_candles = m5_tape.get("chart_candles") or []
-    tf_candles = m5_tape.get("tf_candles") or meta.get("real_candles") or {}
-    market_open_flag = bool(m5_tape.get("market_open", True))
 
     regime_val = str(meta.get("regime") or ("LONG_GAMMA" if total_gex > 5.0 else ("SHORT_GAMMA" if total_gex < -5.0 else "NEUTRAL")))
     dte_days_val = float(meta.get("dte_days") or 1.0)
@@ -344,7 +373,8 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
     neiro_container_html = f"""
     <div class="neiro-body-container" id="neiro-view-container">
         <div id="tv-chart-wrapper">
-            <div class="neiro-floating-hud">
+            <div class="neiro-floating-hud" id="neiro-floating-hud">
+                <button class="hud-close-btn" onclick="toggleFloatingHud()" title="Thu gọn hộp HUD">×</button>
                 <div class="hud-item">
                     <span class="hud-label">NET GEX (Trục ATM):</span>
                     <b id="hud-gex-val" style="color:{regime_color};">${total_gex:+.1f}M</b>
@@ -442,6 +472,7 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
     json_options_str = json.dumps(js_options_data)
     json_meta_str = json.dumps({
         "spot": spot,
+        "prev_close": prev_close_val,
         "basis": basis_offset,
         "spot_mt5": spot_mt5,
         "step": step_val,
@@ -554,6 +585,18 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
         if (window.location.protocol === "file:") window.location.reload();
         else window.location.replace(window.location.href.split('?')[0]);
     }};
+
+    function toggleFloatingHud() {{
+        const hud = document.getElementById('neiro-floating-hud');
+        const btn = document.getElementById('btn-toggle-hud');
+        if (!hud) return;
+        hud.classList.toggle('collapsed');
+        const hidden = hud.classList.contains('collapsed');
+        if (btn) {{
+            btn.innerText = hidden ? 'HUD: Ẩn' : 'HUD: Hiện';
+            btn.classList.toggle('active', !hidden);
+        }}
+    }}
 
     function toggleOverlayMode() {{
         overlayCompactMode = !overlayCompactMode;
@@ -875,6 +918,14 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
         if (topSpotEl) {{
             topSpotEl.innerText = currentNqPrice.toLocaleString('en-US', {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});
             topSpotEl.style.color = currentNqPrice >= prevPrice ? '#4ADE80' : '#F87171';
+        }}
+        const chgEl = document.getElementById('top-ticker-change');
+        const baseClose = Number((window.INITIAL_META && window.INITIAL_META.prev_close) || 0);
+        if (chgEl && baseClose > 0) {{
+            const diff = currentNqPrice - baseClose;
+            const pct = (diff / baseClose) * 100.0;
+            chgEl.innerText = (diff >= 0 ? '+' : '') + diff.toFixed(2) + ' (' + (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%)';
+            chgEl.className = 'ticker-change ' + (diff >= 0 ? 'change-up' : 'change-down');
         }}
         const spinePxEl = document.getElementById('spine-current-price');
         if (spinePxEl) spinePxEl.innerText = currentNqPrice.toLocaleString('en-US', {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});

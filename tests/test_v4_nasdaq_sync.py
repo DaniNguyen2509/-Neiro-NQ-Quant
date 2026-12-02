@@ -123,8 +123,26 @@ def test_adr031_adr032_v4_cockpit_and_zero_bs_node_runtime():
     df_clean, meta = process_options_chain_black76(df_raw, underlying_price=25000.0)
     meta["feed_honesty"] = "DELAYED_YAHOO_10M"
     meta["options_source_label"] = "YFINANCE_QQQ_PROXY"
+    meta["m5_tape"] = {
+        "chart_candles": [{"time": 1700000000, "open": 24950.0, "high": 25010.0, "low": 24940.0, "close": 25000.0, "volume": 500}],
+        "tf_candles": {
+            "1d": [
+                {"time": 1699913600, "open": 24750.0, "high": 24820.0, "low": 24700.0, "close": 24800.0, "volume": 10000},
+                {"time": 1700000000, "open": 24810.0, "high": 25020.0, "low": 24800.0, "close": 25000.0, "volume": 12000},
+            ]
+        },
+        "candles": [],
+        "market_open": True,
+    }
     fig = build_plotly_terminal(df_clean, meta)
     html = generate_html_terminal(df_clean, meta, fig)
+
+    # Clear Futures label & real daily change & HUD toggle & subbar nowrap
+    assert "NQ=F FUT:" in html
+    assert "SPOT CME:" not in html
+    assert "+200.00 (+0.81%)" in html
+    assert "toggleFloatingHud" in html
+    assert "white-space:nowrap;" in html
 
     # ADR-032 2-Panel Side-by-Side & Volume Profile
     assert "neiro-profile-wrapper" in html
