@@ -23,13 +23,13 @@ on:
         default: '0.0'
         type: string
       source:
-        description: 'Options Data Source (yfinance = free & fast, barchart = Playwright)'
+        description: 'Options Data Source (yfinance = free & fast, csv = offline snapshot)'
         required: false
         default: 'yfinance'
         type: choice
         options:
           - yfinance
-          - barchart
+          - csv
 
 concurrency:
   group: options-sync

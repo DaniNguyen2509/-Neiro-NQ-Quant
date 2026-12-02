@@ -33,7 +33,7 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
     total_gex = float(meta.get("total_net_gex", 0.0))
     total_vex = float(meta.get("total_net_vex", 0.0))
     total_chex = float(meta.get("total_net_chex", 0.0))
-    total_thex = float(meta.get("total_theta", -28.5) or -28.5)
+    total_thex = float(meta.get("total_net_thex") if meta.get("total_net_thex") is not None else (meta.get("total_theta") or -28.5))
     total_thex_display = f"${total_thex:+.1f}M/d" if abs(total_thex) >= 1.0 else f"${total_thex*1000:+.0f}k/d"
     expected_move = float(meta.get("expected_move_1s", 120.0))
     strike_above = float(meta.get("strike_above", spot + 50.0))
@@ -161,6 +161,7 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
         <div class="neiro-top-left">
             <span class="neiro-blue-indicator"></span>
             <div class="neiro-tab active" id="tab-neiro" onclick="switchTerminalView('neiro')"><span class="neiro-tab-text">NEIRO ORDERFLOW</span></div>
+            <div class="neiro-tab" id="tab-plotly" onclick="switchTerminalView('plotly')"><span class="neiro-tab-text">3-PANEL QUANT LADDER</span></div>
             <span class="neiro-win-sep">|</span>
             <div class="neiro-tf-group">
                 <button class="timeframe-pill active" onclick="setTimeframe('1m')">1M</button>
@@ -247,7 +248,7 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
             gex_val = float(r.get("netGEX", 0.0) or 0.0)
             vex_val = float(r.get("netVEX", 0.0) or 0.0)
             chex_val = float(r.get("netCHEX", 0.0) or 0.0)
-            theta_val = float(r.get("totalTheta", 0.0) or 0.0)
+            theta_val = float(r.get("netTEX", 0.0) or r.get("totalTheta", 0.0) or 0.0)
 
             js_options_data.append({
                 "strike": float(r["strike"]),
@@ -276,6 +277,9 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
     json_options_str = json.dumps(js_options_data)
     json_meta_str = json.dumps({
         "spot": spot,
+        "basis": float(meta.get("basis_offset", 0.0) or 0.0),
+        "spot_mt5": spot_mt5,
+        "step": float(meta.get("step", 50.0) or 50.0),
         "atm_strike": atm_strike,
         "call_wall": call_wall,
         "call_wall_oi": call_wall_oi,
@@ -296,31 +300,55 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
         "vanna_peak_val": vanna_peak_val,
         "charm_peak_strike": charm_peak_strike,
         "charm_peak_val": charm_peak_val,
-        "multiplier": 20.0,
+        "dte_days": float(meta.get("dte_days", 1.0) or 1.0),
+        "risk_free_rate": float(meta.get("risk_free_rate", 0.045) or 0.045),
+        "effective_multiplier": float(meta.get("effective_multiplier", 20.0) or 20.0),
+        "multiplier": float(meta.get("multiplier", 20.0) or 20.0),
         "air_pockets": air_pockets,
     })
 
-    # Prepare candle data if available
+    # Prepare candle data if available (real CME candles by timeframe or m5 tape fallback)
     m5_tape = meta.get("m5_tape") or {}
     chart_candles = m5_tape.get("chart_candles") or []
     json_candles_str = json.dumps(chart_candles)
+    json_real_candles_str = json.dumps(meta.get("real_candles") or {})
 
-    # 5. JavaScript Orderflow & Canvas Engine (Standardized 1:1)
+    # 5. JavaScript Orderflow & Canvas Engine (Single Source of Truth)
     neiro_js_script = f"""
     <script>
     window.INITIAL_OPTIONS = {json_options_str};
     window.INITIAL_META = {json_meta_str};
     window.INITIAL_CANDLES = {json_candles_str};
+    window.REAL_CANDLES_BY_TF = {json_real_candles_str};
 
     let neiroChart = null;
     let candleSeries = null;
     let livePriceLine = null;
     let currentNqPrice = window.INITIAL_META.spot;
+    const initialBasePrice = window.INITIAL_META.spot;
     let currentTf = '1m';
     let currentPeriodSec = 60;
 
     function switchTerminalView(view) {{
-        // Zero-reload view switcher if needed
+        const neiroView = document.getElementById('neiro-view-container');
+        const plotlyView = document.getElementById('plotly-view-container');
+        const tabNeiro = document.getElementById('tab-neiro');
+        const tabPlotly = document.getElementById('tab-plotly');
+        if (!neiroView || !plotlyView) return;
+        if (view === 'plotly') {{
+            neiroView.style.display = 'none';
+            plotlyView.style.display = 'block';
+            if (tabPlotly) tabPlotly.classList.add('active');
+            if (tabNeiro) tabNeiro.classList.remove('active');
+            window.dispatchEvent(new Event('resize'));
+        }} else {{
+            plotlyView.style.display = 'none';
+            neiroView.style.display = 'flex';
+            if (tabNeiro) tabNeiro.classList.add('active');
+            if (tabPlotly) tabPlotly.classList.remove('active');
+            if (neiroChart) neiroChart.timeScale().fitContent();
+            drawNeiroOverlay();
+        }}
     }}
 
     window.clearHistoryAndCache = function() {{
@@ -436,7 +464,10 @@ def render_neiro_orderflow_component(meta: dict[str, Any], df: pd.DataFrame) -> 
     function buildHistoricalNqBars(periodSec = 60) {{
         if (!candleSeries) return;
         let bars = [];
-        if (window.INITIAL_CANDLES && window.INITIAL_CANDLES.length > 0) {{
+        const tfKey = currentTf === 'd' ? '1d' : currentTf;
+        if (window.REAL_CANDLES_BY_TF && window.REAL_CANDLES_BY_TF[tfKey] && window.REAL_CANDLES_BY_TF[tfKey].length > 0) {{
+            bars = window.REAL_CANDLES_BY_TF[tfKey];
+        }} else if (window.INITIAL_CANDLES && window.INITIAL_CANDLES.length > 0) {{
             bars = resampleBars(window.INITIAL_CANDLES, periodSec);
         }} else {{
             bars = generateRealisticNqCandles(currentNqPrice, 60, periodSec);

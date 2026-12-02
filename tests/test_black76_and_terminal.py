@@ -229,4 +229,37 @@ def test_render_neiro_orderflow_component_standalone():
             assert res.returncode == 0, f"Component script {i} syntax error: {res.stderr.decode('utf-8', errors='ignore')}"
 
 
+def test_zero_gamma_flip_config_and_csv_export(tmp_path):
+    """Verify Brent/linear Zero Gamma Flip, TOML config loader, and end-to-end CSV export."""
+    import json
+    from src.config import load_settings
+    from src.hud.html_dashboard import build_and_export_dashboard
+
+    cfg = load_settings()
+    assert cfg["collector"]["underlying_symbol"] == "QQQ"
+    assert cfg["engine"]["nq_point_value"] == 20.0
+
+    df_raw = generate_benchmark_nq_chain(spot=20500.0)
+    df_clean, meta = process_options_chain_black76(df_raw, basis_offset=15.0)
+    assert "zero_gamma_flip" in meta
+    assert df_clean["strike"].min() <= meta["zero_gamma_flip"] <= df_clean["strike"].max()
+    assert "total_net_thex" in meta
+    assert "air_pockets" in meta
+
+    out_html = tmp_path / "dash.html"
+    out_json = tmp_path / "levels.json"
+    build_and_export_dashboard(
+        csv_path="data/options_prices_NQZ26.csv",
+        output_paths=[str(out_html)],
+        basis=15.0,
+        source="csv",
+        json_output_path=str(out_json),
+    )
+    assert out_html.exists()
+    assert out_json.exists()
+    payload = json.loads(out_json.read_text(encoding="utf-8"))
+    assert "metrics" in payload and "tactical_recommendations" in payload
+    assert payload["metrics"]["zero_gamma_flip"] > 0
+
+
 

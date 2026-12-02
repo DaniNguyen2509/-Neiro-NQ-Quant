@@ -15,10 +15,76 @@ from typing import Dict, Any, Tuple, Optional
 import numpy as np
 import pandas as pd
 
-from .black76 import black76_price_and_greeks, solve_iv_newton_brent
+from .black76 import SCIPY_AVAILABLE, black76_price_and_greeks, norm_cdf, norm_pdf, solve_iv_newton_brent
+from .structure import detect_strike_air_pockets
 
 BRENNER_SUBRAHMANYAM_CONST = 0.7979
 DEFAULT_MULTIPLIER_NQ = 20.0  # 20 USD per point for E-mini NQ futures options
+
+
+def _black76_theta_per_day(
+    F: float,
+    K: np.ndarray,
+    T: float,
+    r: float,
+    sigma: np.ndarray,
+    is_call: bool,
+) -> np.ndarray:
+    """Analytical Black-76 daily theta (index points per calendar day)."""
+    T_val = max(float(T), 1e-5)
+    sqrt_T = math.sqrt(T_val)
+    sig_arr = np.clip(np.asarray(sigma, dtype=float), 0.005, 5.0)
+    d1 = (np.log(np.maximum(1e-4, F / K)) + 0.5 * (sig_arr ** 2) * T_val) / (sig_arr * sqrt_T)
+    d2 = d1 - sig_arr * sqrt_T
+    discount = math.exp(-r * T_val)
+    pdf_d1 = norm_pdf(d1)
+    term1 = -(F * discount * pdf_d1 * sig_arr) / (2.0 * sqrt_T)
+    if is_call:
+        annual = term1 + r * discount * (F * norm_cdf(d1) - K * norm_cdf(d2))
+    else:
+        annual = term1 - r * discount * (F * norm_cdf(-d1) - K * norm_cdf(-d2))
+    return annual / 365.0
+
+
+def solve_zero_gamma_flip(
+    strikes: np.ndarray,
+    c_oi: np.ndarray,
+    p_oi: np.ndarray,
+    c_ivs: np.ndarray,
+    p_ivs: np.ndarray,
+    net_gex_grid: np.ndarray,
+    T_years: float,
+    r: float,
+    multiplier: float,
+    fallback_strike: float,
+) -> float:
+    """Solve Zero Gamma Flip (S*) via Brent root finding on continuous Black-76 Net GEX."""
+    def total_net_gex_at(spot_s: float) -> float:
+        _, _, c_g, _, _, _ = black76_price_and_greeks(spot_s, strikes, T_years, r, c_ivs, is_call=True)
+        _, _, p_g, _, _, _ = black76_price_and_greeks(spot_s, strikes, T_years, r, p_ivs, is_call=False)
+        scale = (spot_s ** 2) * 0.01 / 1e6
+        return float(np.sum((c_g * c_oi - p_g * p_oi) * multiplier * scale))
+
+    if SCIPY_AVAILABLE and len(strikes) >= 3:
+        from scipy.optimize import brentq
+        sample_spots = np.linspace(float(strikes.min()), float(strikes.max()), num=min(40, max(12, len(strikes))))
+        vals = [total_net_gex_at(float(s)) for s in sample_spots]
+        # Pick crossing closest to median/spot span where total Net GEX flips sign
+        for idx in range(len(sample_spots) - 1):
+            if vals[idx] * vals[idx + 1] <= 0 and vals[idx] != vals[idx + 1]:
+                try:
+                    return float(brentq(total_net_gex_at, float(sample_spots[idx]), float(sample_spots[idx + 1]), xtol=0.1))
+                except Exception:
+                    pass
+
+    # Fallback: linear zero-crossing along per-strike netGEX profile
+    for idx in range(len(strikes) - 1):
+        g1, g2 = float(net_gex_grid[idx]), float(net_gex_grid[idx + 1])
+        if g1 * g2 <= 0 and g1 != g2:
+            s1, s2 = float(strikes[idx]), float(strikes[idx + 1])
+            return float(s1 - g1 * (s2 - s1) / (g2 - g1))
+
+    return float(fallback_strike)
 
 
 def process_options_chain_black76(
@@ -146,6 +212,11 @@ def process_options_chain_black76(
     df_clean["putCHEX"] = - ((df_clean["putCharm"] / 365.0) * df_clean["putOpenInterest"] * multiplier * scale_chex)
     df_clean["netCHEX"] = df_clean["callCHEX"] + df_clean["putCHEX"]
 
+    # TEX: $M per day of Theta decay across open interest
+    c_theta = _black76_theta_per_day(F_futures, strikes, T_years, r, c_ivs, is_call=True)
+    p_theta = _black76_theta_per_day(F_futures, strikes, T_years, r, p_ivs, is_call=False)
+    df_clean["netTEX"] = (c_theta * df_clean["callOpenInterest"] + p_theta * df_clean["putOpenInterest"]) * multiplier / 1e6
+
     # 5. Volatility & Expected Move Calculations
     atm_straddle = max(1.0, c_mid_atm + p_mid_atm)
     # Brenner-Subrahmanyam 1-Sigma Expected Move
@@ -174,6 +245,37 @@ def process_options_chain_black76(
     total_net_gex = float(df_clean["netGEX"].sum())
     total_net_vex = float(df_clean["netVEX"].sum())
     total_net_chex = float(df_clean["netCHEX"].sum())
+    total_net_thex = float(df_clean["netTEX"].sum())
+
+    abs_gex_strike = float(df_clean.loc[df_clean["netGEX"].abs().idxmax(), "strike"])
+    zero_gamma_flip = solve_zero_gamma_flip(
+        strikes=strikes,
+        c_oi=df_clean["callOpenInterest"].values.astype(float),
+        p_oi=df_clean["putOpenInterest"].values.astype(float),
+        c_ivs=c_ivs,
+        p_ivs=p_ivs,
+        net_gex_grid=df_clean["netGEX"].values.astype(float),
+        T_years=T_years,
+        r=r,
+        multiplier=multiplier,
+        fallback_strike=abs_gex_strike,
+    )
+
+    pockets = (
+        detect_strike_air_pockets(df_clean, F_futures, call_wall)
+        + detect_strike_air_pockets(df_clean, F_futures, put_wall)
+    )
+    air_pockets_list = [
+        {
+            "from": round(p.start_strike, 2),
+            "to": round(p.end_strike, 2),
+            "gap": round(p.gap_size, 2),
+            "avg_oi": round(p.avg_oi, 1),
+            "direction": p.direction,
+        }
+        for p in pockets
+        if p.gap_size >= 5.0
+    ]
 
     if total_net_gex > 5.0:
         regime = "POSITIVE_GAMMA_MEAN_REVERTING"
@@ -231,6 +333,10 @@ def process_options_chain_black76(
         "total_net_gex": round(total_net_gex, 2),
         "total_net_vex": round(total_net_vex, 2),
         "total_net_chex": round(total_net_chex, 2),
+        "total_net_thex": round(total_net_thex, 2),
+        "abs_gex_strike": round(abs_gex_strike, 2),
+        "zero_gamma_flip": round(zero_gamma_flip, 2),
+        "air_pockets": air_pockets_list,
         "regime": regime,
         "regime_description": regime_desc,
         "step": step,
