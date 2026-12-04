@@ -1,101 +1,101 @@
 {
-  "timestamp": "2026-12-04T01:08:42.962630+00:00",
-  "synced_at_vn": "04/12/2026 08:08:42 VN",
+  "timestamp": "2026-12-04T08:45:08.149295+00:00",
+  "synced_at_vn": "04/12/2026 15:45:08 VN",
   "symbol": "QQQ",
   "futures_symbol": "NQ=F",
   "source": "yfinance",
   "feed_honesty": "DELAYED_YAHOO_10M",
   "is_benchmark_fallback": false,
   "metrics": {
-    "spot_price": 27652.0,
-    "s_implied": 27655.69,
-    "spot_mt5": 27652.0,
+    "spot_price": 27074.0,
+    "s_implied": 27672.34,
+    "spot_mt5": 27074.0,
     "basis_offset": 0.0,
-    "multiplier": 2.4308,
-    "atm_strike": 27645.0,
-    "atm_straddle": 324.59,
-    "atm_delta": 0.5101,
-    "atm_gamma": 0.001052,
-    "sigma_atm": 0.309,
-    "expected_move_1s": 406.81,
-    "intraday_rule16_move": 534.05,
-    "upper_band_1s": 28058.81,
-    "lower_band_1s": 27245.19,
-    "upper_band_2s": 28465.61,
-    "lower_band_2s": 26838.39,
-    "call_wall": 27975.0,
-    "call_wall_oi": 10880,
-    "call_wall_power": 8.226,
-    "call_wall_siege": 3.72,
+    "multiplier": 20.0,
+    "atm_strike": 27069.0,
+    "atm_straddle": 656.78,
+    "atm_delta": 0.5076,
+    "atm_gamma": 0.000729,
+    "sigma_atm": 0.8131,
+    "expected_move_1s": 823.14,
+    "intraday_rule16_move": 1375.85,
+    "upper_band_1s": 27897.14,
+    "lower_band_1s": 26250.86,
+    "upper_band_2s": 28720.27,
+    "lower_band_2s": 25427.73,
+    "call_wall": 27357.0,
+    "call_wall_oi": 10505,
+    "call_wall_power": 8.8436,
+    "call_wall_siege": 0.77,
     "call_wall_regime": "MAGNET_WALL",
-    "major_call_oi_wall": 28797.0,
-    "put_wall": 27357.0,
-    "put_wall_oi": 6965,
-    "put_wall_power": 5.1984,
-    "put_wall_siege": 5.81,
+    "major_call_oi_wall": 27563.0,
+    "put_wall": 26740.0,
+    "put_wall_oi": 15720,
+    "put_wall_power": 11.0813,
+    "put_wall_siege": 1.6,
     "put_wall_regime": "MAGNET_WALL",
     "major_put_oi_wall": 22832.0,
-    "major_up_wall": 27769.0,
-    "major_down_wall": 27563.0,
+    "major_up_wall": 27357.0,
+    "major_down_wall": 26946.0,
     "has_up_air_pocket": false,
     "has_down_air_pocket": false,
     "pin_risk_magnet": 22832.0,
-    "total_net_gex": 766.26,
-    "total_net_vex": 29.99,
-    "total_net_chex": -415.16,
-    "total_net_thex": -37.69,
-    "total_theta": -37.69,
-    "total_net_delta_contracts": 79320.0,
+    "total_net_gex": -3327.43,
+    "total_net_vex": 239.35,
+    "total_net_chex": -7852.75,
+    "total_net_thex": -436.4,
+    "total_theta": -436.4,
+    "total_net_delta_contracts": 6773.3,
     "delta_tilt_label": "NGHI\u00caNG CALL (BULLISH)",
-    "max_tilt_strike": 27563.0,
-    "max_tilt_contracts": 7804.3,
-    "rr25": -0.0471,
+    "max_tilt_strike": 26411.0,
+    "max_tilt_contracts": 5194.3,
+    "rr25": -0.028,
     "bf25": 0.005,
     "skew_label": "DEFENSIVE PUT SKEW (QU\u1ef8 MUA PUT PH\u00d2NG H\u1ed8 S\u1eacP CH\u1ec8 S\u1ed0)",
     "skew_short": "BEARISH PUT SKEW",
-    "abs_gex_strike": 27563.0,
-    "zero_gamma_flip": 27199.94,
+    "abs_gex_strike": 26740.0,
+    "zero_gamma_flip": 27178.31,
     "air_pockets": [
       {
-        "from": 27810.0,
-        "to": 27892.0,
-        "strike_nq": 27851.0,
-        "avg_oi": 1052.5,
-        "gap": 82.0,
-        "severity": "MEDIUM"
-      },
-      {
-        "from": 28098.0,
-        "to": 28139.0,
-        "strike_nq": 28118.5,
-        "avg_oi": 1097.0,
+        "from": 26370.0,
+        "to": 26411.0,
+        "strike_nq": 26390.5,
+        "avg_oi": 1089.0,
         "gap": 41.0,
         "severity": "MEDIUM"
       },
       {
-        "from": 28345.0,
-        "to": 28386.0,
-        "strike_nq": 28365.5,
-        "avg_oi": 1136.0,
+        "from": 26699.0,
+        "to": 26740.0,
+        "strike_nq": 26719.5,
+        "avg_oi": 1013.0,
+        "gap": 41.0,
+        "severity": "MEDIUM"
+      },
+      {
+        "from": 27810.0,
+        "to": 27851.0,
+        "strike_nq": 27830.5,
+        "avg_oi": 1052.5,
         "gap": 41.0,
         "severity": "MEDIUM"
       }
     ],
-    "regime": "POSITIVE_GAMMA_MEAN_REVERTING",
-    "regime_description": "Dealer h\u1ea5p th\u1ee5 bi\u1ebfn \u0111\u1ed9ng (B\u00e1n khi t\u0103ng, Mua khi gi\u1ea3m). N\u00e9n ch\u1eb7t bi\u00ean \u0111\u1ed9, \u01b0u ti\u00ean Fade Reversal.",
+    "regime": "NEGATIVE_GAMMA_VOLATILE_EXPANSION",
+    "regime_description": "Dealer khu\u1ebfch \u0111\u1ea1i xu h\u01b0\u1edbng (Mua \u0111u\u1ed5i khi t\u0103ng, B\u00e1n th\u00e1o khi gi\u1ea3m). C\u1ef1c k\u1ef3 nguy hi\u1ec3m khi th\u1ee7ng c\u1ea3n.",
     "step": 41.0,
     "buffer_val": 6.15,
-    "squeeze_trigger": 28014.29,
-    "waterfall_trigger": 27289.53,
-    "strike_above": 27687.0,
-    "next_above": 27728.0,
-    "strike_below": 27645.0,
-    "next_below": 27604.0,
-    "secondary_support": 27604.0,
+    "squeeze_trigger": 27722.93,
+    "waterfall_trigger": 26730.54,
+    "strike_above": 27111.0,
+    "next_above": 27152.0,
+    "strike_below": 27069.0,
+    "next_below": 27028.0,
+    "secondary_support": 27028.0,
     "raw_source": "yfinance",
-    "options_source_label": "YFINANCE_QQQ_PROXY",
-    "effective_multiplier": 2.4308,
-    "dte_days": 0.8273,
+    "options_source_label": "CSV_SNAPSHOT",
+    "effective_multiplier": 20.0,
+    "dte_days": 0.5103308459837963,
     "risk_free_rate": 0.0421,
     "is_benchmark_fallback": false,
     "is_data_stale": false,
@@ -104,23 +104,23 @@
     "option_symbol": "NQZ26",
     "expiration_date": "2026-12-04",
     "expiration_date_iso": "2026-12-04",
-    "spot_underlying_ndx": 27610.9921875,
+    "spot_underlying_ndx": 27610.990234375,
     "vxn_iv": 26.46,
     "feed_honesty": "DELAYED_YAHOO_10M",
     "is_delayed_feed": true,
     "futures_feed": "YAHOO NQ=F (DELAYED ~10m)",
-    "atr_5m": 29.68,
+    "atr_5m": 38.89,
     "institutional_orderflow": {
-      "implied_forward_price": 27655.8,
-      "forward_dislocation_pts": 3.8,
-      "parity_z_score": 0.47,
-      "dislocation_regime": "SYNCHRONIZED_PARITY",
-      "dislocation_label": "C\u00c2N B\u1eb0NG PARITY (+3.8 pts | Z=+0.47\u03c3)",
+      "implied_forward_price": 27662.43,
+      "forward_dislocation_pts": 588.43,
+      "parity_z_score": 89.16,
+      "dislocation_regime": "OPTIONS_LEADING_BULLISH",
+      "dislocation_label": "OPTIONS D\u1eaaN S\u00d3NG MUA (+588.4 pts | Z=+89.16\u03c3)",
       "signed_call_flow": 528.3,
-      "signed_put_flow": 1514.7,
-      "dealer_hedge_futures_flow": -254.5,
+      "signed_put_flow": 1812.3,
+      "dealer_hedge_futures_flow": -679.5,
       "options_flow_regime": "DEALER_FORCED_SELLING",
-      "options_flow_label": "\u00c9P DEALER B\u00c1N FUTURES (-255 H\u0110 NQ)",
+      "options_flow_label": "\u00c9P DEALER B\u00c1N FUTURES (-680 H\u0110 NQ)",
       "whale_initiations": [
         {
           "strike": 27563.0,
@@ -178,7 +178,7 @@
           "put_oi": 3610,
           "signed_call": 0.0,
           "signed_put": 516.0,
-          "dealer_hedge_nq": -208.6,
+          "dealer_hedge_nq": -491.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
@@ -192,10 +192,10 @@
           "put_oi": 2401,
           "signed_call": -141.5,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -53.1,
+          "dealer_hedge_nq": -0.9,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         {
           "strike": 27152.0,
@@ -206,7 +206,7 @@
           "put_oi": 8071,
           "signed_call": -4.2,
           "signed_put": -418.8,
-          "dealer_hedge_nq": 47.5,
+          "dealer_hedge_nq": 245.1,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
@@ -234,10 +234,10 @@
           "put_oi": 6965,
           "signed_call": -6.8,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -5.1,
+          "dealer_hedge_nq": -1.4,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         {
           "strike": 27975.0,
@@ -248,10 +248,10 @@
           "put_oi": 1288,
           "signed_call": 328.8,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 56.5,
+          "dealer_hedge_nq": 0.1,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         }
       ],
       "per_strike_flow": {
@@ -866,7 +866,7 @@
           "put_oi": 15356,
           "signed_call": 0.0,
           "signed_put": 73.0,
-          "dealer_hedge_nq": -0.1,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1146,7 +1146,7 @@
           "put_oi": 7660,
           "signed_call": 0.0,
           "signed_put": 103.6,
-          "dealer_hedge_nq": -0.2,
+          "dealer_hedge_nq": -0.5,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1160,7 +1160,7 @@
           "put_oi": 1828,
           "signed_call": -0.0,
           "signed_put": 15.3,
-          "dealer_hedge_nq": -0.0,
+          "dealer_hedge_nq": -0.1,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1174,7 +1174,7 @@
           "put_oi": 737,
           "signed_call": -0.0,
           "signed_put": 13.8,
-          "dealer_hedge_nq": -0.0,
+          "dealer_hedge_nq": -0.1,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1272,7 +1272,7 @@
           "put_oi": 918,
           "signed_call": 0.0,
           "signed_put": -35.3,
-          "dealer_hedge_nq": 0.2,
+          "dealer_hedge_nq": 0.6,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1286,7 +1286,7 @@
           "put_oi": 25318,
           "signed_call": 0.0,
           "signed_put": -140.4,
-          "dealer_hedge_nq": 0.7,
+          "dealer_hedge_nq": 2.7,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1300,7 +1300,7 @@
           "put_oi": 1401,
           "signed_call": 0.0,
           "signed_put": -38.0,
-          "dealer_hedge_nq": 0.2,
+          "dealer_hedge_nq": 0.9,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1314,7 +1314,7 @@
           "put_oi": 1086,
           "signed_call": 0.0,
           "signed_put": -27.7,
-          "dealer_hedge_nq": 0.2,
+          "dealer_hedge_nq": 0.7,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1328,7 +1328,7 @@
           "put_oi": 1409,
           "signed_call": -0.0,
           "signed_put": -47.8,
-          "dealer_hedge_nq": 0.3,
+          "dealer_hedge_nq": 1.5,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1342,7 +1342,7 @@
           "put_oi": 1216,
           "signed_call": 0.0,
           "signed_put": -27.4,
-          "dealer_hedge_nq": 0.2,
+          "dealer_hedge_nq": 0.9,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1356,10 +1356,10 @@
           "put_oi": 22570,
           "signed_call": -0.0,
           "signed_put": 602.4,
-          "dealer_hedge_nq": -5.1,
+          "dealer_hedge_nq": -25.1,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
         },
         "26370.0": {
           "strike": 26370.0,
@@ -1370,10 +1370,10 @@
           "put_oi": 726,
           "signed_call": 0.0,
           "signed_put": 113.0,
-          "dealer_hedge_nq": -1.1,
+          "dealer_hedge_nq": -5.5,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
+          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
         },
         "26411.0": {
           "strike": 26411.0,
@@ -1384,7 +1384,7 @@
           "put_oi": 2318,
           "signed_call": 0.0,
           "signed_put": 33.8,
-          "dealer_hedge_nq": -0.3,
+          "dealer_hedge_nq": -1.8,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1398,10 +1398,10 @@
           "put_oi": 1023,
           "signed_call": -0.0,
           "signed_put": 86.0,
-          "dealer_hedge_nq": -1.0,
+          "dealer_hedge_nq": -5.5,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
+          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
         },
         "26494.0": {
           "strike": 26494.0,
@@ -1412,7 +1412,7 @@
           "put_oi": 811,
           "signed_call": 0.0,
           "signed_put": -25.2,
-          "dealer_hedge_nq": 0.3,
+          "dealer_hedge_nq": 2.0,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1426,10 +1426,10 @@
           "put_oi": 7110,
           "signed_call": -0.0,
           "signed_put": -257.2,
-          "dealer_hedge_nq": 3.9,
+          "dealer_hedge_nq": 22.9,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
+          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
         },
         "26576.0": {
           "strike": 26576.0,
@@ -1454,10 +1454,10 @@
           "put_oi": 1256,
           "signed_call": 0.0,
           "signed_put": 79.9,
-          "dealer_hedge_nq": -1.6,
+          "dealer_hedge_nq": -9.6,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
+          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
         },
         "26658.0": {
           "strike": 26658.0,
@@ -1510,10 +1510,10 @@
           "put_oi": 1690,
           "signed_call": 0.0,
           "signed_put": -132.4,
-          "dealer_hedge_nq": 4.6,
+          "dealer_hedge_nq": 28.5,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
+          "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
         },
         "26823.0": {
           "strike": 26823.0,
@@ -1524,10 +1524,10 @@
           "put_oi": 1400,
           "signed_call": 0.0,
           "signed_put": 84.2,
-          "dealer_hedge_nq": -3.3,
+          "dealer_hedge_nq": -20.7,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
+          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
         },
         "26864.0": {
           "strike": 26864.0,
@@ -1552,10 +1552,10 @@
           "put_oi": 1773,
           "signed_call": -0.0,
           "signed_put": 114.1,
-          "dealer_hedge_nq": -6.0,
+          "dealer_hedge_nq": -36.1,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
         },
         "26946.0": {
           "strike": 26946.0,
@@ -1566,7 +1566,7 @@
           "put_oi": 6307,
           "signed_call": 0.0,
           "signed_put": 557.5,
-          "dealer_hedge_nq": -33.9,
+          "dealer_hedge_nq": -199.2,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
@@ -1580,10 +1580,10 @@
           "put_oi": 1051,
           "signed_call": 0.0,
           "signed_put": 142.5,
-          "dealer_hedge_nq": -10.0,
+          "dealer_hedge_nq": -57.0,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
         },
         "27028.0": {
           "strike": 27028.0,
@@ -1594,10 +1594,10 @@
           "put_oi": 1948,
           "signed_call": -0.0,
           "signed_put": -115.5,
-          "dealer_hedge_nq": 9.2,
+          "dealer_hedge_nq": 51.4,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
+          "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
         },
         "27069.0": {
           "strike": 27069.0,
@@ -1622,10 +1622,10 @@
           "put_oi": 1965,
           "signed_call": 0.0,
           "signed_put": -39.2,
-          "dealer_hedge_nq": 4.2,
+          "dealer_hedge_nq": 21.2,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
+          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
         },
         "27152.0": {
           "strike": 27152.0,
@@ -1636,7 +1636,7 @@
           "put_oi": 8071,
           "signed_call": -4.2,
           "signed_put": -418.8,
-          "dealer_hedge_nq": 47.5,
+          "dealer_hedge_nq": 245.1,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
@@ -1650,7 +1650,7 @@
           "put_oi": 525,
           "signed_call": -0.7,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -0.6,
+          "dealer_hedge_nq": -0.3,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1664,10 +1664,10 @@
           "put_oi": 3758,
           "signed_call": -0.8,
           "signed_put": 52.8,
-          "dealer_hedge_nq": -9.1,
+          "dealer_hedge_nq": -36.4,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
         },
         "27275.0": {
           "strike": 27275.0,
@@ -1678,10 +1678,10 @@
           "put_oi": 998,
           "signed_call": 1.0,
           "signed_put": 115.4,
-          "dealer_hedge_nq": -19.9,
+          "dealer_hedge_nq": -84.1,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
         },
         "27316.0": {
           "strike": 27316.0,
@@ -1706,10 +1706,10 @@
           "put_oi": 6965,
           "signed_call": -6.8,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -5.1,
+          "dealer_hedge_nq": -1.4,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "27399.0": {
           "strike": 27399.0,
@@ -1720,10 +1720,10 @@
           "put_oi": 1642,
           "signed_call": 0.0,
           "signed_put": -79.5,
-          "dealer_hedge_nq": 20.9,
+          "dealer_hedge_nq": 67.4,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
+          "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
         },
         "27440.0": {
           "strike": 27440.0,
@@ -1734,10 +1734,10 @@
           "put_oi": 3066,
           "signed_call": 0.0,
           "signed_put": 68.7,
-          "dealer_hedge_nq": -20.3,
+          "dealer_hedge_nq": -60.4,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
         },
         "27481.0": {
           "strike": 27481.0,
@@ -1762,10 +1762,10 @@
           "put_oi": 1464,
           "signed_call": 14.7,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 9.3,
+          "dealer_hedge_nq": 1.1,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "27563.0": {
           "strike": 27563.0,
@@ -1776,7 +1776,7 @@
           "put_oi": 3610,
           "signed_call": 0.0,
           "signed_put": 516.0,
-          "dealer_hedge_nq": -208.6,
+          "dealer_hedge_nq": -491.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
@@ -1790,7 +1790,7 @@
           "put_oi": 489,
           "signed_call": 0.0,
           "signed_put": 92.9,
-          "dealer_hedge_nq": -41.5,
+          "dealer_hedge_nq": -89.6,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
@@ -1818,10 +1818,10 @@
           "put_oi": 288,
           "signed_call": -103.6,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -48.2,
+          "dealer_hedge_nq": -1.8,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "27728.0": {
           "strike": 27728.0,
@@ -1832,10 +1832,10 @@
           "put_oi": 290,
           "signed_call": 106.5,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 44.8,
+          "dealer_hedge_nq": 1.2,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "27769.0": {
           "strike": 27769.0,
@@ -1846,10 +1846,10 @@
           "put_oi": 2401,
           "signed_call": -141.5,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -53.1,
+          "dealer_hedge_nq": -0.9,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA PUT / X\u1ea2 CALL (\u00c9p MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "27810.0": {
           "strike": 27810.0,
@@ -1860,7 +1860,7 @@
           "put_oi": 43,
           "signed_call": -0.0,
           "signed_put": -0.0,
-          "dealer_hedge_nq": -0.0,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -1888,10 +1888,10 @@
           "put_oi": 135,
           "signed_call": -50.6,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -12.4,
+          "dealer_hedge_nq": -0.1,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "27933.0": {
           "strike": 27933.0,
@@ -1902,10 +1902,10 @@
           "put_oi": 104,
           "signed_call": 46.7,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 9.7,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "27975.0": {
           "strike": 27975.0,
@@ -1916,10 +1916,10 @@
           "put_oi": 1288,
           "signed_call": 328.8,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 56.5,
+          "dealer_hedge_nq": 0.1,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA CALL CH\u1ee6 \u0110\u1ed8NG (\u00c9p MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "28016.0": {
           "strike": 28016.0,
@@ -1944,10 +1944,10 @@
           "put_oi": 78,
           "signed_call": -159.0,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -18.3,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "28098.0": {
           "strike": 28098.0,
@@ -1958,10 +1958,10 @@
           "put_oi": 91,
           "signed_call": -66.1,
           "signed_put": -0.0,
-          "dealer_hedge_nq": -6.2,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "28139.0": {
           "strike": 28139.0,
@@ -1972,10 +1972,10 @@
           "put_oi": 341,
           "signed_call": 160.7,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 11.9,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "28180.0": {
           "strike": 28180.0,
@@ -1986,10 +1986,10 @@
           "put_oi": 720,
           "signed_call": 384.1,
           "signed_put": -0.0,
-          "dealer_hedge_nq": 22.7,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "28221.0": {
           "strike": 28221.0,
@@ -2000,10 +2000,10 @@
           "put_oi": 84,
           "signed_call": 158.8,
           "signed_put": -0.0,
-          "dealer_hedge_nq": 7.5,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "MUA NH\u1eb8 (MM Mua NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "28263.0": {
           "strike": 28263.0,
@@ -2028,7 +2028,7 @@
           "put_oi": 8,
           "signed_call": 120.3,
           "signed_put": -0.0,
-          "dealer_hedge_nq": 3.7,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2042,7 +2042,7 @@
           "put_oi": 6,
           "signed_call": -74.9,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -1.8,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2056,10 +2056,10 @@
           "put_oi": 105,
           "signed_call": -277.2,
           "signed_put": -0.0,
-          "dealer_hedge_nq": -5.8,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
-          "dominant_flow": "B\u00c1N NH\u1eb8 (MM B\u00e1n NQ)"
+          "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         },
         "28427.0": {
           "strike": 28427.0,
@@ -2070,7 +2070,7 @@
           "put_oi": 1,
           "signed_call": 103.2,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 1.8,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2084,7 +2084,7 @@
           "put_oi": 0,
           "signed_call": 34.3,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 0.5,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2098,7 +2098,7 @@
           "put_oi": 11,
           "signed_call": -86.3,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -1.0,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2112,7 +2112,7 @@
           "put_oi": 1,
           "signed_call": -27.8,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -0.3,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2126,7 +2126,7 @@
           "put_oi": 10,
           "signed_call": -113.7,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -0.9,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2140,7 +2140,7 @@
           "put_oi": 2,
           "signed_call": -28.0,
           "signed_put": 0.0,
-          "dealer_hedge_nq": -0.2,
+          "dealer_hedge_nq": -0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2182,7 +2182,7 @@
           "put_oi": 0,
           "signed_call": 13.8,
           "signed_put": -0.0,
-          "dealer_hedge_nq": 0.1,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2196,7 +2196,7 @@
           "put_oi": 18,
           "signed_call": 116.2,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 0.5,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "PUT",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2266,7 +2266,7 @@
           "put_oi": 3,
           "signed_call": 35.7,
           "signed_put": -0.0,
-          "dealer_hedge_nq": 0.1,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": false,
           "whale_side": "",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -2280,7 +2280,7 @@
           "put_oi": 0,
           "signed_call": 30.3,
           "signed_put": 0.0,
-          "dealer_hedge_nq": 0.1,
+          "dealer_hedge_nq": 0.0,
           "is_whale_new_oi": true,
           "whale_side": "CALL",
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
@@ -3574,27 +3574,27 @@
           "dominant_flow": "C\u00c2N B\u1eb0NG / HAI CHI\u1ec0U"
         }
       },
-      "bvc_cvd_contracts": -126.1,
-      "bvc_buy_pct": 47.1,
-      "vpin_pct": 41.8,
-      "vpin_regime": "ELEVATED_IMBALANCE",
-      "vpin_label": "\u26a0\ufe0f VPIN 41.8% [L\u1ec6CH D\u00d2NG L\u1ec6NH \u2014 GI\u1ea2M SIZE LIMIT]",
-      "kyle_lambda_ols": 59.48,
-      "kyle_lambda_regime": "NORMAL_LIQUIDITY",
-      "kyle_lambda_label": "THANH KHO\u1ea2N S\u1ed4 L\u1ec6NH B\u00ccNH TH\u01af\u1edcNG (\u03bb_OLS=59.48)",
-      "flip_integrity_regime": "FAKE_BULL_TRAP",
-      "flip_integrity_label": "\ud83d\udea8 B\u1eaaY FAKEOUT (BULL TRAP): V\u01af\u1ee2T GAMMA NH\u01afNG MM \u0110ANG X\u1ea2 \u0110\u00c8 (D\u1ec4 B\u1eca \u0110\u1ea0P S\u1eacP)",
-      "flip_integrity_color": "#F87171",
+      "bvc_cvd_contracts": 766.4,
+      "bvc_buy_pct": 68.3,
+      "vpin_pct": 39.6,
+      "vpin_regime": "SAFE_MEAN_REVERSION",
+      "vpin_label": "\ud83d\udfe2 VPIN 39.6% [NHI\u1ec4U \u0110\u00c1M \u0110\u00d4NG \u2014 AN TO\u00c0N FADE WALL]",
+      "kyle_lambda_ols": 75.12,
+      "kyle_lambda_regime": "LIQUIDITY_VACUUM_SWEEP",
+      "kyle_lambda_label": "TR\u01af\u1ee2T GI\u00c1 R\u1ed6NG S\u1ed4 L\u1ec6NH (VACUUM MARKET SWEEP \u2022 \u03bb=75.12)",
+      "flip_integrity_regime": "NEGATIVE_GAMMA_CHOP",
+      "flip_integrity_label": "\u26a1 V\u00d9NG \u00c2M GAMMA (D\u01af\u1edaI FLIP): MM KHU\u1ebeCH \u0110\u1ea0I BI\u1ebeN \u0110\u1ed8NG \u2014 CH\u1edc \u0110\u1ed2NG THU\u1eacN",
+      "flip_integrity_color": "#FACC15",
       "dynamic_vacuum": {
         "vacuum_active": false,
-        "regime": "THIN_SESSION_GUARDED",
-        "label_vi": "PHI\u00caN \u00c1 THANH KHO\u1ea2N M\u1eceNG \u2014 CH\u1eb6N C\u1ea2NH B\u00c1O VACUUM GI\u1ea2",
-        "illiq_latest": 2.56e-06,
-        "illiq_q95": 3.85e-06,
-        "illiq_percentile": 77.6,
-        "rs_latest": 0.000473,
-        "rs_z_score": 2.16,
-        "session_tag": "ASIAN_THIN",
+        "regime": "NORMAL_DEPTH",
+        "label_vi": "\u0110\u1ed8 S\u00c2U TH\u1eca TR\u01af\u1edcNG \u1ed4N \u0110\u1ecaNH (RS Z=-0.7)",
+        "illiq_latest": 3.45e-06,
+        "illiq_q95": 5.31e-06,
+        "illiq_percentile": 82.8,
+        "rs_latest": 0.000295,
+        "rs_z_score": -0.66,
+        "session_tag": "LONDON_DEEP",
         "vacuum_bar_times": []
       },
       "institutional_fvgs": [],
@@ -3606,69 +3606,69 @@
         "target_zone": [],
         "label_vi": "THEO D\u00d5I \u2014 CH\u1edc T\u00cdN HI\u1ec6U QU\u00c9T & H\u1ea4P TH\u1ee4 T\u1ea0I WALL"
       },
-      "vrp_label": "\ud83d\udfe2 VRP D\u01af\u01a0NG (+8.7v | IV 30.9% > RV 22.2%) \u2014 \u01afU TI\u00caN FADE",
-      "vrp_spread_pct": 8.69,
-      "session_name": "ASIAN_THIN",
-      "session_desc": "PHI\u00caN \u00c1 (THANH KHO\u1ea2N M\u1eceNG)",
-      "bayesian_conviction_rho": 0.56,
-      "kelly_fraction_mult": 1.0,
+      "vrp_label": "\ud83d\udfe2 VRP D\u01af\u01a0NG (+51.0v | IV 81.3% > RV 30.4%) \u2014 \u01afU TI\u00caN FADE",
+      "vrp_spread_pct": 50.96,
+      "session_name": "LONDON_DEEP",
+      "session_desc": "PHI\u00caN \u00c2U / PRE-MARKET M\u1ef8",
+      "bayesian_conviction_rho": 0.57,
+      "kelly_fraction_mult": 0.75,
       "informed_action_badge": "\ud83d\udfe2 AN TO\u00c0N \u0110\u00c1NH \u0110\u1ea2O CHI\u1ec0U T\u1ea0I WALL (VPIN TH\u1ea4P)",
       "informed_action_color": "#4ADE80",
       "cta_badge": "NO CTA CONFLUENCE",
-      "cta_desc": "H20: 27,680 | L20: 27,614 t\u00e1ch bi\u1ec7t v\u1edbi Wall"
+      "cta_desc": "H20: 27,080 | L20: 27,001 t\u00e1ch bi\u1ec7t v\u1edbi Wall"
     },
-    "tactical_call_wall": 27975.0,
-    "tactical_put_wall": 27357.0
+    "tactical_call_wall": 27357.0,
+    "tactical_put_wall": 26740.0
   },
   "tactical_recommendations": [
     {
       "level_name": "CALL WALL #1",
-      "level_price_nq": 27975.0,
+      "level_price_nq": 27357.0,
       "state": "DORMANT",
       "action": "MONITORING",
-      "entry_guide": "Dung ngoai quan sat. Gia cach level 323.0 diem NQ.",
-      "stop_loss_nq": 27995.0,
-      "take_profit_nq": 27655.69,
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 283.0 diem NQ.",
+      "stop_loss_nq": 27377.0,
+      "take_profit_nq": 27307.0,
       "risk_warning": "Chua co phan ung vi mo."
     },
     {
       "level_name": "PUT WALL #1",
-      "level_price_nq": 27357.0,
+      "level_price_nq": 26740.0,
       "state": "DORMANT",
       "action": "MONITORING",
-      "entry_guide": "Dung ngoai quan sat. Gia cach level 295.0 diem NQ.",
-      "stop_loss_nq": 27337.0,
-      "take_profit_nq": 27655.69,
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 334.0 diem NQ.",
+      "stop_loss_nq": 26720.0,
+      "take_profit_nq": 27672.34,
       "risk_warning": "Chua co phan ung vi mo."
     },
     {
       "level_name": "ATM SYNTHETIC PIVOT",
-      "level_price_nq": 27655.69,
-      "state": "TRIGGERED_TESTING",
-      "action": "PREPARING",
-      "entry_guide": "Gia dang tiep can vung dem (3.7 pts). Quan sat phan ung tai 27655.7.",
-      "stop_loss_nq": 27675.69,
-      "take_profit_nq": 27357.0,
-      "risk_warning": "Khong vao lenh Market non truoc khi co xac nhan nen."
+      "level_price_nq": 27672.34,
+      "state": "DORMANT",
+      "action": "MONITORING",
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 598.3 diem NQ.",
+      "stop_loss_nq": 27692.34,
+      "take_profit_nq": 26740.0,
+      "risk_warning": "Chua co phan ung vi mo."
     },
     {
       "level_name": "PIN RISK MAGNET",
       "level_price_nq": 22832.0,
       "state": "DORMANT",
       "action": "MONITORING",
-      "entry_guide": "Dung ngoai quan sat. Gia cach level 4820.0 diem NQ.",
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 4242.0 diem NQ.",
       "stop_loss_nq": 22812.0,
-      "take_profit_nq": 27975.0,
+      "take_profit_nq": 27357.0,
       "risk_warning": "Chua co phan ung vi mo."
     },
     {
       "level_name": "GAMMA FLIP POINT",
-      "level_price_nq": 27199.94,
+      "level_price_nq": 27178.31,
       "state": "DORMANT",
       "action": "MONITORING",
-      "entry_guide": "Dung ngoai quan sat. Gia cach level 452.1 diem NQ.",
-      "stop_loss_nq": 27179.94,
-      "take_profit_nq": 27975.0,
+      "entry_guide": "Dung ngoai quan sat. Gia cach level 104.3 diem NQ.",
+      "stop_loss_nq": 27198.31,
+      "take_profit_nq": 26740.0,
       "risk_warning": "Chua co phan ung vi mo."
     }
   ]
